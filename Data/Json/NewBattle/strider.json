@@ -80,7 +80,7 @@
       "defense": 1365,
       "cpu_lv": 47,
       "cpu_type": "cp_giant",
-      "cpu_sub_type": "none",
+      "cpu_sub_type": "strider",
       "cpu_item_pick_up": false,
       "sub_rule": "giant_rule",
       "first_appear": true,

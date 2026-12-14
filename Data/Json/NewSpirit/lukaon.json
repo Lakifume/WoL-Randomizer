@@ -1,6 +1,7 @@
 {
   "display_name": "Lukaon",
-  "spirit_slot": 1025,
+  "sort_order_hint": 2,
+  "spirit_slot": -1,
   "similar_shape": "zelda",
   "center_x": 224,
   "center_y": 273,

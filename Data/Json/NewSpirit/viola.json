@@ -1,6 +1,7 @@
 {
   "display_name": "Viola",
-  "spirit_slot": 1025,
+  "sort_order_hint": 0,
+  "spirit_slot": -1,
   "similar_shape": "maria_renard_sotn",
   "center_x": 164,
   "center_y": 260,

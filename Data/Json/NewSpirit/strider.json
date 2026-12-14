@@ -1,6 +1,7 @@
 {
   "display_name": "Strider",
-  "spirit_slot": 1025,
+  "sort_order_hint": 1,
+  "spirit_slot": -1,
   "similar_shape": "gomorrah",
   "center_x": 410,
   "center_y": 330,
