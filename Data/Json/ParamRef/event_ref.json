@@ -67,7 +67,7 @@
     "attr_defense_up",
     "attr_throw_up"
   ]
-  "ballon": [
+  "balloon": [
     "all",
     "player",
     "enemy"
@@ -348,6 +348,8 @@
     "player_move_up_m",
     "player_move_up_s",
     "player_jump_up_l",
+    "player_jump_up_m",
+    "player_jump_up_s",
     "player_atk_down_l",
     "player_atk_down_m",
     "player_atk_down_s",

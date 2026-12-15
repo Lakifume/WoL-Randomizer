@@ -964,36 +964,43 @@ def randomize_boss_gimmicks():
     for entry in game_param["ui_spirits_battle_db"]["battle_data_tbl"]:
         if entry["battle_id"].value in boss_to_gimmick:
             merge_structs(entry, boss_to_gimmick[entry["battle_id"].value])
+    #Fix the deceptive description for low brow away up
+    patch_text_entry("msg_name", "nam_spirits_rule_launch_down",                 "Easier to Launch")
+    patch_text_entry("msg_name", "nam_spirits_hint_rule_browawayup_down_all",    "• All fighters are easier to launch")
+    patch_text_entry("msg_name", "nam_spirits_hint_rule_browawayup_down_enemy",  "• The enemy is easier to launch")
+    patch_text_entry("msg_name", "nam_spirits_hint_rule_browawayup_down_player", "• You are easy to launch")
     #Add text to some of the missing events
-    patch_text_entry("msg_name", "nam_spirits_hint_rule_charge_max",             "• Everyone will get a Final Smash")
+    patch_text_entry("msg_name", "nam_spirits_hint_rule_charge_max_all",         "• Everyone will get a Final Smash")
     patch_text_entry("msg_name", "nam_spirits_hint_rule_powerup_jump_up_player", "• You have increased jump power")
     patch_text_entry("msg_name", "nam_spirits_hint_rule_gravity_down_player",    "• You are less affected by gravity")
     patch_text_entry("msg_name", "nam_spirits_hint_rule_speed_wild_player",      "• You are very fast and can't stop quickly")
     patch_text_entry("msg_name", "nam_spirits_hint_rule_sleep_player",           "• You are sleepy")
     patch_text_entry("msg_name", "nam_spirits_hint_rule_dark",                   "• The stage is shrouded in darkness")
     patch_text_entry("msg_name", "nam_spirits_rule_dark",                        "Dark Shift")
-    #Add an entry for player jump up
-    new_entry = game_param["spirits_battle_event"]["powerup_param"][0].clone()
-    param_list_append(game_param["spirits_battle_event"]["powerup_param"], new_entry)
-    new_entry["label"].value            = "player_jump_up_l"
-    new_entry["is_player_target"].value = True
-    new_entry["is_enemy_target"].value  = False
-    new_entry["power_type"].value       = "jump"
-    new_entry["value"].value            = 8000
+    #Add entries for player jump up
+    new_list = list(game_param["spirits_battle_event"]["powerup_param"])
+    for index in range(3):
+        new_list.append(new_list[0].clone())
+        new_list[-1]["label"].value            = f"player_jump_up_{"lms"[index]}"
+        new_list[-1]["is_player_target"].value = True
+        new_list[-1]["is_enemy_target"].value  = False
+        new_list[-1]["power_type"].value       = "jump"
+        new_list[-1]["value"].value            = new_list[index+9]["value"].value
+    game_param["spirits_battle_event"]["powerup_param"].set_list(new_list)
     #Add an entry for 300 damage
     new_entry = game_param["spirits_battle_event"]["damage_param"][0].clone()
-    param_list_append(game_param["spirits_battle_event"]["damage_param"], new_entry)
     new_entry["label"].value            = "player_xl"
     new_entry["is_player_target"].value = True
     new_entry["is_enemy_target"].value  = False
     new_entry["value"].value            = 300
+    param_list_append(game_param["spirits_battle_event"]["damage_param"], new_entry)
     #Add an entry for 300 heal
     new_entry = game_param["spirits_battle_event"]["heal_param"][0].clone()
-    param_list_append(game_param["spirits_battle_event"]["heal_param"], new_entry)
     new_entry["label"].value            = "player_xl"
     new_entry["is_player_target"].value = True
     new_entry["is_enemy_target"].value  = False
     new_entry["value"].value            = 300
+    param_list_append(game_param["spirits_battle_event"]["heal_param"], new_entry)
 
 def is_compatible_gimmick(gimmick, battle_entry):
     #The true ending ignores all events for some reason

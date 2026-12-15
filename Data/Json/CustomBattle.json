@@ -216,7 +216,7 @@
     "item_level": "few_level",
     "event1_type": "brow_away_up",
     "event1_label": "low_enemy",
-    "event1_start_time": 0,
+    "event1_start_time": 1,
     "event1_range_time": 15,
     "event1_count": 1,
     "event1_damage": 0,
@@ -2846,9 +2846,9 @@
         "invalid_drop": false,
         "enable_charge_final": false,
         "attr": "spirits_attr_atk",
-        "ability1": "sleep_invalid",
-        "ability2": "special_lw_offense_up",
-        "ability3": "none",
+        "ability1": "special_lw_offense_up",
+        "ability2": "super_armor",
+        "ability3": "sleep_invalid",
         "ability_personal": "none",
         "use_spirit": true
       }
