@@ -5,14 +5,40 @@
   "balder": {
     "stage_bgm": "ui_bgm_by07_by_tomoyo"
   },
-  "alucard": {
-    "fighter_kind": "ui_chara_edge",
-    "color": 4
-  },
-  "yoko_vernandes": {
-    "color": 3
-  },
   "werewolf": {
     "stage_bgm": "ui_bgm_ad26_hd_kirisakaretaseijaku"
+  },
+  "eirika": {
+    "enemy": [
+      {},
+      {"fighter_kind": "ui_chara_master", "color": 7}
+    ]
+  },
+  "alucard": {
+    "enemy": [
+      {"fighter_kind": "ui_chara_edge", "color": 4}
+    ]
+  },
+  "yoko_vernandes": {
+    "enemy": [
+      {"color": 3}
+    ]
+  },
+  "odyssey": {
+    "event1_type": "no_event",
+    "enemy": [
+      {"fly_rate": 0.77}
+    ]
+  },
+  "karate_kong": {
+    "event2_type": "no_event"
+  },
+  "roger_the_potted_ghost": {
+    "event3_type": "no_event"
+  },
+  "death": {
+    "event2_type": "shield_weaken",
+    "event2_label": "player",
+    "event2_range_time": -1
   }
 }

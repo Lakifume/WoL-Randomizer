@@ -18,34 +18,6 @@ def init():
     spirit_list = []
     global summonable
     summonable = []
-    global food_type
-    food_type = hash_var([
-        0x1c4da84251,
-        0x1cd4a113eb,
-        0x1ca3a6237d,
-        0x1c3dc2b6de,
-        0x1c4ac58648,
-        0x1cd3ccd7f2,
-        0x1ca4cbe764,
-        0x1c3474faf5,
-        0x1c4373ca63,
-        0x1c23b44386,
-        0x1c54b37310,
-        0x1ccdba22aa,
-        0x1cbabd123c,
-        0x1c24d9879f,
-        0x1c53deb709,
-        0x1ccad7e6b3,
-        0x1cbdd0d625,
-        0x1c2d6fcbb4,
-        0x1c5a68fb22,
-        0x1c08991045,
-        0x1c7f9e20d3,
-        0x1ce6977169,
-        0x1c919041ff,
-        0x1c0ff4d45c,
-        0x1c78f3e4ca
-    ])
     global reward_type
     reward_type = hash_var([
         "sp_500",
@@ -78,13 +50,8 @@ def init():
         "ace"   : 3750,
         "legend": 6250
     })
-    global rank_to_star
-    rank_to_star = hash_var({
-        "normal": 1,
-        "hope"  : 2,
-        "ace"   : 3,
-        "legend": 4
-    })
+    global rank_list
+    rank_list = list(rank_to_intensity)
     #Boss chara ID to its map spirit ID, extra item and progress
     global boss_to_properties
     boss_to_properties = hash_var({
@@ -130,36 +97,36 @@ def init():
         ["darz_twilight"],
         ["final_stage3"]
     ])
-    #Master spirit ID to its subtype, activity index, activity subtype and element
+    #Master spirit ID to its subtype, activity subtype, element and activity index
     global master_to_properties
     master_to_properties = hash_var({
-        "honey_queen"      : (0x2a59b39d70, [797]         , 0x2aea045355, b"light"),
-        "toadett"          : (0x2398f9aaa9, [793]         , 0x231af91025, b"light"),
-        "funky_kong"       : (0x1f2b9d45c7, []            , 0x1f8bc1e12b, b"light"),
-        "darunia"          : (0x26c5417601, [798]         , 0x263344d255, b"light"),
-        "beedle"           : (0x1b98f4e4f7, [791]         , 0x1b9a1ebbce, b"light"),
-        "linebeck"         : (0x2422f84412, [802]         , 0x24c6748ba3, b"light"),
-        "kraid"            : (0x24242e1893, [222]         , 0x24c0a2d722, b"dark" ),
-        "peppy_hare"       : (0x29c1f75be9, [804]         , 0x2910435011, b"light"),
-        "dr_stewart"       : (0x290368eb66, [198]         , 0x29d2dce09e, b"dark" ),
-        "anna"             : (0x19f5e68478, [790]         , 0x19317695e9, b"light"),
-        "ryoma"            : (0x24804776e0, [799]         , 0x2464cbb951, b"light"),
-        "dyntos"           : (0x255bc35997, [803]         , 0x25e7415642, b"light"),
-        "kat_and_ana"      : (0x2a7ba17117, [805]         , 0x2ac816bf32, b"light"),
-        "captain_charlie"  : (0x2bb5b7161f, [810]         , 0x2bfe007596, b"light"),
-        "timmy_and_tommy"  : (0x24837d8277, [789]         , 0x2467f14dc6, b"light"),
-        "copper_and_booker": (0x30cc2908d3, [792]         , 0x308ad0fc86, b"light"),
-        "wii_balance_board": (0x305f1e1814, [796]         , 0x3019e7ec41, b"light"),
-        "doc_louis"        : (0x287fa826ba, [795]         , 0x2870c42f1e, b"light"),
-        "riki"             : (0x23525cf9bf, [801]         , 0x23d05c4333, b"light"),
-        "capn_cuttlefish"  : (0x2e4a15a72e, [794]         , 0x2ebf249921, b"light"),
-        "sheldon"          : (0x1c173625f0, [806]         , 0x1c483147a7, b"light"),
-        "slowpoke"         : (0x27049da4f9, [800]         , 0x27686d34b0, b"light"),
-        "gravity_man"      : (0x2aaaa363eb, [199]         , 0x2a1914adce, b"dark" ),
-        "zangief"          : (0x269a3eb82f, [17, 148, 254], 0x266c3b1c7b, b"light")
+        "funky_kong"       : (b"shop_funky_kong"                 , b"light", []            ),
+        "beedle"           : (b"shop_beedle"                     , b"light", [791]         ),
+        "anna"             : (b"shop_anna"                       , b"light", [790]         ),
+        "timmy_and_tommy"  : (b"shop_timmy_and_tommy"            , b"light", [789]         ),
+        "sheldon"          : (b"shop_sheldon"                    , b"light", [806]         ),
+        "toadett"          : (b"search_item_toadett"             , b"light", [793]         ),
+        "linebeck"         : (b"search_item_linebeck"            , b"light", [802]         ),
+        "captain_charlie"  : (b"search_item_captain_charlie"     , b"light", [810]         ),
+        "honey_queen"      : (b"training_skill_honey_queen"      , b"light", [797]         ),
+        "darunia"          : (b"training_skill_darunia"          , b"light", [798]         ),
+        "peppy_hare"       : (b"training_skill_peppy_hare"       , b"light", [804]         ),
+        "slowpoke"         : (b"training_skill_slowpoke"         , b"light", [800]         ),
+        "ryoma"            : (b"training_skill_ryoma"            , b"light", [799]         ),
+        "dyntos"           : (b"training_skill_dyntos"           , b"light", [803]         ),
+        "kat_and_ana"      : (b"training_skill_kat_and_ana"      , b"light", [805]         ),
+        "copper_and_booker": (b"training_skill_copper_and_booker", b"light", [792]         ),
+        "wii_balance_board": (b"training_skill_wii_balance_board", b"light", [796]         ),
+        "doc_louis"        : (b"training_level_doc_louis"        , b"light", [795]         ),
+        "riki"             : (b"training_skill_riki"             , b"light", [801]         ),
+        "zangief"          : (b"training_skill_zangief"          , b"light", [17, 148, 254]),
+        "capn_cuttlefish"  : (b"training_skill_capn_cuttlefish"  , b"light", [794]         ),
+        "kraid"            : (b"training_skill_kraid"            , b"dark" , [222]         ),
+        "dr_stewart"       : (b"training_skill_dr_stewart"       , b"dark" , [198]         ),
+        "gravity_man"      : (b"training_skill_gravity_man"      , b"dark" , [199]         )
     })
-    global master_to_properties_invert
-    master_to_properties_invert = {val[0]: key for key, val in master_to_properties.items()}
+    global activity_to_master
+    activity_to_master = {hash(f"spot_build_type_{val[0].decode()}"): key for key, val in master_to_properties.items()}
     global all_replacement
     all_replacement = {}
     global all_replacement_invert
@@ -537,7 +504,7 @@ def load_json():
         file_to_path = json.load(file_reader)
 
 def apply_default_tweaks():
-    #FIGHTER
+    #FIGHTER BATTLE
     #Some fighter battles are incomplete and need to be fixed
     #Battle data
     for entry in game_param["ui_spirits_battle_db"]["battle_data_tbl"]:
@@ -561,57 +528,81 @@ def apply_default_tweaks():
             entry["ability1"].value            = "none"
             entry["ability2"].value            = "none"
             entry["ability3"].value            = "none"
-    #CUSTOM
-    #Apply custom spirits
+    #CUSTOM SPIRIT
+    #Import custom spirit data
+    custom_spirits = mod_data["CustomSpirit"]
     existing_spirits = []
     for entry in game_param["ui_spirit_db"]["db_root"]:
         id = entry["ui_spirit_id"].value
-        if struct_contains(mod_data["CustomSpirit"], id):
+        if struct_contains(custom_spirits, id):
             existing_spirits.append(id)
-            merge_structs(entry, mod_data["CustomSpirit"][id])
-            patch_text_entry("msg_spirits", f"spi_{mod_data["CustomSpirit"][id]["spirit_string"].value}", mod_data["CustomSpirit"][id]["display_name"].value)
+            merge_structs(entry, custom_spirits[id])
+            patch_text_entry("msg_spirits", f"spi_{custom_spirits[id]["spirit_string"].value}", custom_spirits[id]["display_name"].value)
             update_appear_condition(entry)
-            change_directory_id(entry["directory_id"].value, mod_data["CustomSpirit"][id]["spirit_slot"].value)
-            fix_spirit_stand_pos(id,  mod_data["CustomSpirit"][id]["center_x"].value,      mod_data["CustomSpirit"][id]["center_y"].value)
-            fix_spirit_effect_pos(id, mod_data["CustomSpirit"][id]["similar_shape"].value, mod_data["CustomSpirit"][id]["effect_offset_x"].value, mod_data["CustomSpirit"][id]["effect_offset_y"].value)
+            change_directory_id(entry["directory_id"].value, custom_spirits[id]["spirit_slot"].value)
+            fix_spirit_stand_pos(id,  custom_spirits[id]["center_x"].value,      custom_spirits[id]["center_y"].value)
+            fix_spirit_effect_pos(id, custom_spirits[id]["similar_shape"].value, custom_spirits[id]["effect_offset_x"].value, custom_spirits[id]["effect_offset_y"].value)
         #Make added spirit fights rematchable and non-enhanceable
         if struct_contains(mod_data["CustomBattle"], id):
             entry["evolve_src"].value        = "0"
             entry["is_board_appear"].value   = True
             entry["is_rematch_target"].value = True
     #If spirit doesn't exist then create it
-    for key, val in mod_data["CustomSpirit"]:
+    for key, val in custom_spirits:
         if not key in existing_spirits:
             add_new_spirit(key)
-    #Some spirits have no real battle assigned to them so they need to be fixed
+    #CUSTOM BATTLE
+    #Import custom battle data
+    custom_battles = param.struct(list(mod_data["CustomBattle"]) + list(mod_data["BattleTweak"]))
     #Battle data
     for entry in game_param["ui_spirits_battle_db"]["battle_data_tbl"]:
         id = entry["battle_id"].value
-        if struct_contains(mod_data["CustomBattle"], id):
-            merge_structs(entry, mod_data["CustomBattle"][id])
+        if struct_contains(custom_battles, id):
+            merge_structs(entry, custom_battles[id])
     #Enemy data
     #Add or remove enemy entries as needed
+    count = 1
     new_list = []
     previous_id = ""
-    for index, entry in enumerate(game_param["ui_spirits_battle_db"]["fighter_data_tbl"]):
-        current_id = entry["battle_id"].value
+    current_param = game_param["ui_spirits_battle_db"]["fighter_data_tbl"]
+    
+    for index, entry in enumerate(list(current_param) + [None]):
+        current_id = entry["battle_id"].value if entry else ""
+        
+        current_depth = 0
+        current_enemy_list = []
+        if struct_contains(custom_battles, current_id):
+            current_depth += 1
+            if struct_contains(custom_battles[current_id], "enemy"):
+                current_depth += 1
+                current_enemy_list = custom_battles[current_id]["enemy"]
+        
+        previous_depth = 0
+        previous_enemy_list = []
+        if struct_contains(custom_battles, previous_id):
+            previous_depth += 1
+            if struct_contains(custom_battles[previous_id], "enemy"):
+                previous_depth += 1
+                previous_enemy_list = custom_battles[previous_id]["enemy"]
+        
         if current_id == previous_id:
             count += 1
-            if struct_contains(mod_data["CustomBattle"], previous_id):
-                if count > len(mod_data["CustomBattle"][previous_id]["enemy"]):
-                    continue
+            if current_depth > 1 and count > len(current_enemy_list):
+                continue
         else:
-            if struct_contains(mod_data["CustomBattle"], previous_id):
-                for subindex in range(len(mod_data["CustomBattle"][previous_id]["enemy"]) - count):
-                    new_entry = game_param["ui_spirits_battle_db"]["fighter_data_tbl"][index - 1].clone()
-                    merge_battles(new_entry, mod_data["CustomBattle"][previous_id]["enemy"][count + subindex])
-                    new_list.append(new_entry)
+            for subindex in range(len(previous_enemy_list) - count):
+                new_entry = current_param[index - 1].clone()
+                merge_battles(new_entry, previous_enemy_list[count + subindex])
+                new_list.append(new_entry)
             count = 1
             previous_id = current_id
-        if struct_contains(mod_data["CustomBattle"], current_id):
-            merge_battles(entry, mod_data["CustomBattle"][current_id]["enemy"][count - 1])
+        
+        if current_depth > 1:
+            merge_battles(entry, current_enemy_list[count - 1])
         new_list.append(entry)
-    game_param["ui_spirits_battle_db"]["fighter_data_tbl"].set_list(new_list)
+    
+    new_list.pop()
+    current_param.set_list(new_list)
     #CPU personality
     new_list = list(game_param["personality_param"]["cp_personality"])
     for key, val in mod_data["CustomCPU"]:
@@ -620,22 +611,7 @@ def apply_default_tweaks():
         merge_structs(new_entry, val)
         new_list.append(new_entry)
     game_param["personality_param"]["cp_personality"].set_list(new_list)
-    #TWEAK
-    #Some existing spirits may need quick minor changes
-    #Battle data
-    for entry in game_param["ui_spirits_battle_db"]["battle_data_tbl"]:
-        id = entry["battle_id"].value
-        if struct_contains(mod_data["BattleTweak"], id):
-            merge_structs(entry, mod_data["BattleTweak"][id])
-    #Enemy data
-    for entry in game_param["ui_spirits_battle_db"]["fighter_data_tbl"]:
-        #Only allow tweaks to the main enemy
-        if entry["entry_type"].value != hash("main_type"):
-            continue
-        id = entry["battle_id"].value
-        if struct_contains(mod_data["BattleTweak"], id):
-            merge_structs(entry, mod_data["BattleTweak"][id])
-    #Skin
+    #SKIN
     #Adapt the skin colors used in spirit battle to the user's mods
     for entry in game_param["ui_spirits_battle_db"]["fighter_data_tbl"]:
         id = entry["battle_id"].value
@@ -651,6 +627,43 @@ def apply_default_tweaks():
         game_param[f"{boss}-duet_param"]["wait_time_min"]["value_level_max"].value = 100
         game_param[f"{boss}-duet_param"]["wait_time_max"]["value_level_min"].value = 220
         game_param[f"{boss}-duet_param"]["wait_time_max"]["value_level_max"].value = 180
+    #Add events for player jump up
+    new_list = list(game_param["spirits_battle_event"]["powerup_param"])
+    for index in range(3):
+        new_list.append(new_list[0].clone())
+        new_list[-1]["label"].value            = f"player_jump_up_{"lms"[index]}"
+        new_list[-1]["is_player_target"].value = True
+        new_list[-1]["is_enemy_target"].value  = False
+        new_list[-1]["power_type"].value       = "jump"
+        new_list[-1]["value"].value            = new_list[index+9]["value"].value
+    game_param["spirits_battle_event"]["powerup_param"].set_list(new_list)
+    #Add an event for player 300 damage
+    new_entry = game_param["spirits_battle_event"]["damage_param"][0].clone()
+    new_entry["label"].value            = "player_xl"
+    new_entry["is_player_target"].value = True
+    new_entry["is_enemy_target"].value  = False
+    new_entry["value"].value            = 300
+    param_list_append(game_param["spirits_battle_event"]["damage_param"], new_entry)
+    #Add an event for player 300 heal
+    new_entry = game_param["spirits_battle_event"]["heal_param"][0].clone()
+    new_entry["label"].value            = "player_xl"
+    new_entry["is_player_target"].value = True
+    new_entry["is_enemy_target"].value  = False
+    new_entry["value"].value            = 300
+    param_list_append(game_param["spirits_battle_event"]["heal_param"], new_entry)
+    #Fix the deceptive description for low brow away up
+    patch_text_entry("msg_name", "nam_spirits_rule_launch_down",                 "Increased knockback")
+    patch_text_entry("msg_name", "nam_spirits_hint_rule_browawayup_down_all",    "• All fighters have increased knockback")
+    patch_text_entry("msg_name", "nam_spirits_hint_rule_browawayup_down_enemy",  "• The enemy has increased knockback")
+    patch_text_entry("msg_name", "nam_spirits_hint_rule_browawayup_down_player", "• You have increased knockback")
+    #Add text to some of the missing events
+    patch_text_entry("msg_name", "nam_spirits_hint_rule_charge_max_all",         "• Everyone will get a Final Smash")
+    patch_text_entry("msg_name", "nam_spirits_hint_rule_powerup_jump_up_player", "• You have increased jump power")
+    patch_text_entry("msg_name", "nam_spirits_hint_rule_gravity_down_player",    "• You are less affected by gravity")
+    patch_text_entry("msg_name", "nam_spirits_hint_rule_speed_wild_player",      "• You are very fast and can't stop quickly")
+    patch_text_entry("msg_name", "nam_spirits_hint_rule_sleep_player",           "• You are sleepy")
+    patch_text_entry("msg_name", "nam_spirits_hint_rule_dark",                   "• The stage is shrouded in darkness")
+    patch_text_entry("msg_name", "nam_spirits_rule_dark",                        "Dark Shift")
 
 def add_new_spirit(spirit):
     has_battle = struct_contains(mod_data["CustomBattle"], spirit)
@@ -683,20 +696,11 @@ def add_new_spirit(spirit):
     #Append battle entry
     new_entry = game_param["ui_spirits_battle_db"]["battle_data_tbl"][0].clone()
     param_list_append(game_param["ui_spirits_battle_db"]["battle_data_tbl"], new_entry)
-    if has_battle:
-        merge_structs(new_entry, mod_data["CustomBattle"][spirit])
     new_entry["battle_id"].value = spirit
     #Append enemy entry
-    param_list = list(game_param["ui_spirits_battle_db"]["fighter_data_tbl"])
-    if has_battle:
-        for entry in mod_data["CustomBattle"][spirit]["enemy"]:
-            param_list.append(param_list[0].clone())
-            param_list[-1]["battle_id"].value = spirit
-            merge_battles(param_list[-1], entry)
-    else:
-        param_list.append(param_list[0].clone())
-        param_list[-1]["battle_id"].value = spirit
-    game_param["ui_spirits_battle_db"]["fighter_data_tbl"].set_list(param_list)
+    new_entry = game_param["ui_spirits_battle_db"]["fighter_data_tbl"][0].clone()
+    param_list_append(game_param["ui_spirits_battle_db"]["fighter_data_tbl"], new_entry)
+    new_entry["battle_id"].value = spirit
     #Append text entry
     patch_text_entry("msg_spirits", f"spi_{mod_data["CustomSpirit"][spirit]["spirit_string"].value}", mod_data["CustomSpirit"][spirit]["display_name"].value)
 
@@ -749,7 +753,10 @@ def fix_spirit_effect_pos(old_layout, new_layout, offset_x, offset_y):
     entry = get_param_entry_from_name(game_param["ui_spirit_layout_db"]["db_root"], "ui_spirit_layout_id", new_layout)
     effect_num = entry["effect_num"].value
     for index in range(15):
-        data.append((entry[f"effect_pos_{index}_x"].value, entry[f"effect_pos_{index}_y"].value))
+        data.append((
+            entry[f"effect_pos_{index}_x"].value,
+            entry[f"effect_pos_{index}_y"].value
+        ))
     entry = get_param_entry_from_name(game_param["ui_spirit_layout_db"]["db_root"], "ui_spirit_layout_id", old_layout)
     entry["effect_num"].value = effect_num
     for index in range(15):
@@ -831,9 +838,9 @@ def shorten_final_boss():
 
 def nerf_snacks():
     #Drastically reduce the exp given from snacks
-    game_param["spirits_common"][0x103a9abb0e].value /= 5
-    game_param["spirits_common"][0x10fb1464ce].value /= 5
-    game_param["spirits_common"][0x1007948b03].value /= 5
+    game_param["spirits_common"]["item_l_exp_value"].value /= 5
+    game_param["spirits_common"]["item_m_exp_value"].value /= 5
+    game_param["spirits_common"]["item_s_exp_value"].value /= 5
 
 def remove_dlc(fighter):
     #Remove DLC fighter from the pool
@@ -861,7 +868,7 @@ def add_dlc_to_map(fighter):
     entry["type"].value         = "spot_type_fighter"
     entry["spirit"].value       = fighter
     entry["battle_id"].value    = "-1"
-    entry["sub_type"].value     = 0x16aa11d6c1 if "dark" in map.decode() else 0x17ada7e82e
+    entry["sub_type"].value     = "spot_fighter_type_dark" if "dark" in map.decode() else "spot_fighter_type_light"
     entry["item"].value         = ""
     entry["model_degree"].value = 0
 
@@ -964,43 +971,6 @@ def randomize_boss_gimmicks():
     for entry in game_param["ui_spirits_battle_db"]["battle_data_tbl"]:
         if entry["battle_id"].value in boss_to_gimmick:
             merge_structs(entry, boss_to_gimmick[entry["battle_id"].value])
-    #Fix the deceptive description for low brow away up
-    patch_text_entry("msg_name", "nam_spirits_rule_launch_down",                 "Easier to Launch")
-    patch_text_entry("msg_name", "nam_spirits_hint_rule_browawayup_down_all",    "• All fighters are easier to launch")
-    patch_text_entry("msg_name", "nam_spirits_hint_rule_browawayup_down_enemy",  "• The enemy is easier to launch")
-    patch_text_entry("msg_name", "nam_spirits_hint_rule_browawayup_down_player", "• You are easy to launch")
-    #Add text to some of the missing events
-    patch_text_entry("msg_name", "nam_spirits_hint_rule_charge_max_all",         "• Everyone will get a Final Smash")
-    patch_text_entry("msg_name", "nam_spirits_hint_rule_powerup_jump_up_player", "• You have increased jump power")
-    patch_text_entry("msg_name", "nam_spirits_hint_rule_gravity_down_player",    "• You are less affected by gravity")
-    patch_text_entry("msg_name", "nam_spirits_hint_rule_speed_wild_player",      "• You are very fast and can't stop quickly")
-    patch_text_entry("msg_name", "nam_spirits_hint_rule_sleep_player",           "• You are sleepy")
-    patch_text_entry("msg_name", "nam_spirits_hint_rule_dark",                   "• The stage is shrouded in darkness")
-    patch_text_entry("msg_name", "nam_spirits_rule_dark",                        "Dark Shift")
-    #Add entries for player jump up
-    new_list = list(game_param["spirits_battle_event"]["powerup_param"])
-    for index in range(3):
-        new_list.append(new_list[0].clone())
-        new_list[-1]["label"].value            = f"player_jump_up_{"lms"[index]}"
-        new_list[-1]["is_player_target"].value = True
-        new_list[-1]["is_enemy_target"].value  = False
-        new_list[-1]["power_type"].value       = "jump"
-        new_list[-1]["value"].value            = new_list[index+9]["value"].value
-    game_param["spirits_battle_event"]["powerup_param"].set_list(new_list)
-    #Add an entry for 300 damage
-    new_entry = game_param["spirits_battle_event"]["damage_param"][0].clone()
-    new_entry["label"].value            = "player_xl"
-    new_entry["is_player_target"].value = True
-    new_entry["is_enemy_target"].value  = False
-    new_entry["value"].value            = 300
-    param_list_append(game_param["spirits_battle_event"]["damage_param"], new_entry)
-    #Add an entry for 300 heal
-    new_entry = game_param["spirits_battle_event"]["heal_param"][0].clone()
-    new_entry["label"].value            = "player_xl"
-    new_entry["is_player_target"].value = True
-    new_entry["is_enemy_target"].value  = False
-    new_entry["value"].value            = 300
-    param_list_append(game_param["spirits_battle_event"]["heal_param"], new_entry)
 
 def is_compatible_gimmick(gimmick, battle_entry):
     #The true ending ignores all events for some reason
@@ -1060,30 +1030,24 @@ def split_dark_crazy_fights():
     game_param["ui_spirits_battle_db"]["fighter_data_tbl"].set_list(fighter_list)
 
 def randomize_skill():
-    #Get all skill data as tuples
-    data = []
+    argument_list = [
+        "node_index",
+        "connection0",
+        "connection1",
+        "connection2",
+        "connection3",
+        "connection4",
+        "connection_count"
+    ]
+    skill_entries = []
+    #List all skill entries for later
     for entry in game_param["ui_campaign_skill_db"]["db_root"]:
         if entry["spirits_ability_id"].value != hash("none"):
-            data.append((
-                entry["node_index"].value,
-                entry["connection0"].value,
-                entry["connection1"].value,
-                entry["connection2"].value,
-                entry["connection3"].value,
-                entry["connection4"].value,
-                entry["connection_count"].value
-            ))
-    #Reassign data at random
+            skill_entries.append(param.struct([(hash(arg), entry[arg].clone()) for arg in argument_list]))
+    #Reassign entries at random
     for entry in game_param["ui_campaign_skill_db"]["db_root"]:
         if entry["spirits_ability_id"].value != hash("none"):
-            chosen = pick_and_remove(data)
-            entry["node_index"].value       = chosen[0]
-            entry["connection0"].value      = chosen[1]
-            entry["connection1"].value      = chosen[2]
-            entry["connection2"].value      = chosen[3]
-            entry["connection3"].value      = chosen[4]
-            entry["connection4"].value      = chosen[5]
-            entry["connection_count"].value = chosen[6]
+            merge_structs(entry, pick_and_remove(skill_entries))
 
 def rebalance_spirit(is_boss_shuffle):
     #SPIRIT
@@ -1097,19 +1061,19 @@ def rebalance_spirit(is_boss_shuffle):
             new_boss = spirit_to_boss[id]
             old_boss = all_replacement_invert[new_boss]
             difference = boss_to_properties[old_boss][2] - boss_to_properties[new_boss][2]
-            star_num   = rank_to_star[spirit_to_rank[id]] + difference
+            star_index = rank_list.index(spirit_to_rank[id]) + difference
         elif not id in all_replacement_invert and not origin in all_replacement_invert:
             continue
         elif origin == hash("0"):
-            star_num = rank_to_star[spirit_to_rank[all_replacement_invert[id]]]
+            star_index = rank_list.index(spirit_to_rank[all_replacement_invert[id]])
         else:
             #Get rank difference between original and upgraded
-            difference = rank_to_star[spirit_to_rank[id]] - rank_to_star[spirit_to_rank[origin]]
-            star_num   = rank_to_star[spirit_to_rank[all_replacement_invert[origin]]] + difference
+            difference = rank_list.index(spirit_to_rank[id]) - rank_list.index(spirit_to_rank[origin])
+            star_index = rank_list.index(spirit_to_rank[all_replacement_invert[origin]]) + difference
             #Stars must be in range
-            star_num = max(min(star_num, 4), 1)
+            star_index = max(min(star_index, len(rank_list)-1), 0)
         #Change rank
-        entry["rank"].value = list(rank_to_star)[star_num-1]
+        entry["rank"].value = rank_list[star_index]
         update_appear_condition(entry)
         #Base fighter and master spirits on battle power
         if struct_contains(mod_data["FighterBattle"], id) or id in master_to_properties:
@@ -1261,10 +1225,10 @@ def shorten_playthrough(length):
                     #Remove spirit from map
                     entry["type"].value = "spot_type_space"
                     #Keep a random food item if the spirit spawns from event
-                    if entry[0x1849e18674].value in irrelevent:
+                    if entry["active_condition_spot_01"].value in irrelevent:
                         entry["sub_type"].value = ""
                     else:
-                        entry["sub_type"].value = random.choice(food_type)
+                        entry["sub_type"].value = f"spot_space_type_obj_food_{random.randint(1, 25):03d}"
                     #Disable the last map event
                     if entry["act_hash_clear"].value == hash(0x1838832598):
                         entry["act_hash_clear"].value = ""
@@ -1273,7 +1237,7 @@ def shorten_playthrough(length):
                         entry["act_hash_decide"].value = ""
                     #Remove corresponding master activity too
                     if id in master_to_properties:
-                        for index in master_to_properties[id][1]:
+                        for index in master_to_properties[id][2]:
                             game_param[param]["map_spot_tbl"][index]["sub_type"].value = ""
                     #Keep spirit status in memory
                     remove_list.append(id)
@@ -1293,9 +1257,10 @@ def patch_spot():
                     entry["item"].value      = ""
                     #Change the corresponding activity spots for master spirits
                     if entry["type"].value == hash("spot_type_build"):
-                        entry["sub_type"].value = master_to_properties[all_replacement[id]][0]
-                        for index in master_to_properties[id][1]:
-                            game_param[param]["map_spot_tbl"][index]["sub_type"].value = master_to_properties[all_replacement[id]][2]
+                        subtype = master_to_properties[all_replacement[id]][0].decode()
+                        entry["sub_type"].value = f"spot_build_type_{subtype}"
+                        for index in master_to_properties[id][2]:
+                            game_param[param]["map_spot_tbl"][index]["sub_type"].value = f"spot_space_type_{subtype}"
                 #Change the corresponding rewards for boss characters
                 if id in map_spot_to_boss:
                     if map_spot_to_boss[id] in all_replacement:
@@ -1408,10 +1373,10 @@ def patch_summon():
 
 def patch_master_element():
     #Change master spirit spot elements based on their new location
-    for entry in game_param["spirits_campaign_resource_param"][0x11a29ee536]:
+    for entry in game_param["spirits_campaign_resource_param"]["resource_tbl_spot"]:
         id = entry["type_sub"].value
-        if id in master_to_properties_invert:
-            element = master_to_properties[all_replacement_invert[master_to_properties_invert[id]]][3].decode()
+        if id in activity_to_master:
+            element = master_to_properties[all_replacement_invert[activity_to_master[id]]][1].decode()
             entry["obj_model_resource_name"].value       = f"point_spirit_{element}_on"
             entry["obj_model_resource_name_clear"].value = f"point_spirit_{element}_off"
             entry["obj_effect_hash"].value               = f"cp_map_{element}spirits"
@@ -1420,13 +1385,12 @@ def patch_master_element():
 
 def merge_battles(source_battle, target_battle):
     merge_structs(source_battle, target_battle)
-    source_battle["spirit_name"].value = source_battle["battle_id"].value if target_battle["use_spirit"].value else "none"
+    if struct_contains(target_battle, "use_spirit"):
+        source_battle["spirit_name"].value = source_battle["battle_id"].value if target_battle["use_spirit"].value else "none"
 
 def patch_text_entry(file, entry, text):
     #Create msbt patches directly when changing a string entry
-    try:
-        game_text[file]
-    except KeyError:
+    if not file in game_text:
         game_text[file] = ET.Element("xmsbt")
     entry = ET.SubElement(game_text[file], "entry", label=entry)
     ET.SubElement(entry, "text").text = text
@@ -1598,8 +1562,8 @@ def get_spirits_in_wol():
     return current_list
 
 def update_appear_condition(entry):
-    rank_num = rank_to_star[entry["rank"].value]
-    entry["appear_conditions"].value = f"conditions_lv{rank_num}"
+    rank_index = rank_list.index(entry["rank"].value)
+    entry["appear_conditions"].value = f"conditions_lv{rank_index+1}"
 
 def get_current_rank(spirit):
     try:
