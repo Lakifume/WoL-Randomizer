@@ -1,6 +1,6 @@
 {
-  "battle_power": 13700,
-  "battle_type": "hp",
+  "battle_power": 13800,
+  "battle_type": "hp_time",
   "battle_time_sec": 90,
   "basic_init_damage": 0,
   "basic_init_hp": 120,
