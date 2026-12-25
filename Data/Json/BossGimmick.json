@@ -132,7 +132,8 @@
     "event1_type": "dark",
 	"event1_start_time": 10,
 	"event1_range_time": 10,
-	"event1_count": 200
+	"event1_count": 200,
+	"recommended_skill_fixed1": "dark_invalid"
   },
   {
     "event1_type": "change_gravity",
@@ -170,9 +171,11 @@
 	"event1_start_time": 15,
 	"event1_range_time": 5,
 	"event1_count": 200,
-	"recommended_skill1": "fire_resist",
-	"recommended_skill2": "shield_max_up",
-	"recommended_skill3": "shield_heal"
+	"recommended_skill1": "bomb_resist",
+	"recommended_skill2": "fire_resist",
+	"recommended_skill3": "shield_max_up",
+	"recommended_skill4": "shield_heal",
+	"recommended_skill5": "easy_escape"
   },
   {
     "event1_type": "input_reverse",
@@ -194,9 +197,11 @@
 	"event1_start_time": 20,
 	"event1_range_time": 0,
 	"event1_count": 200,
-	"recommended_skill1": "pinch_heal",
-	"recommended_skill2": "auto_heal_plus",
-	"recommended_skill3": "auto_heal"
+	"recommended_skill1": "pinch_heal_plus",
+	"recommended_skill2": "pinch_heal_metal",
+	"recommended_skill3": "pinch_heal",
+	"recommended_skill4": "auto_heal_plus",
+	"recommended_skill5": "auto_heal"
   },
   {
     "event1_type": "damage",

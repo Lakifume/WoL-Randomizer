@@ -1,25 +1,25 @@
-import os
+from helper import *
+from glob import glob
+from pathlib import Path
+from xml.dom import minidom
+from xml.etree import cElementTree
+
+import json
 import shutil
 import random
-import json
 import subprocess
-import xml.etree.cElementTree as ET
-from xml.dom import minidom
-from pathlib import Path
-from glob import glob
-from helper import *
 
 #hash.load_labels("ParamLabels.csv")
 
 def init():
     global use_event_data
     use_event_data = os.path.isdir(r"Data/Event")
-    global spirit_list
-    spirit_list = []
-    global summonable
-    summonable = []
-    global reward_type
-    reward_type = hash_var([
+    global std_spirit_list
+    std_spirit_list = []
+    global smn_spirit_list
+    smn_spirit_list = []
+    global chest_item_list
+    chest_item_list = hash_var([
         "sp_500",
         "sp_1000",
         "sp_2000",
@@ -42,7 +42,6 @@ def init():
         "energy_l_2",
         "energy_l_3"
     ])
-    #Rank stuff
     global rank_to_intensity
     rank_to_intensity = hash_var({
         "normal": 1250,
@@ -52,7 +51,6 @@ def init():
     })
     global rank_list
     rank_list = list(rank_to_intensity)
-    #Boss chara ID to its map spirit ID, extra item and progress
     global boss_to_properties
     boss_to_properties = hash_var({
         "ui_chara_lioleus"  : ("rathian"       ,""                , 1),
@@ -97,7 +95,6 @@ def init():
         ["darz_twilight"],
         ["final_stage3"]
     ])
-    #Master spirit ID to its subtype, activity subtype, element and activity index
     global master_to_properties
     master_to_properties = hash_var({
         "funky_kong"       : (b"shop_funky_kong"                 , b"light", []            ),
@@ -437,14 +434,11 @@ def init():
 def load_param():
     global game_param
     game_param = {}
-    for file in os.listdir(r"Data/Param"):
-        file_name = os.path.splitext(file)[0]
-        game_param[file_name] = param(fr"Data/Param/{file}")
-    #Override any params that contains event spirit data
-    if use_event_data:
-        for file in os.listdir(r"Data/Event/Param"):
+    #Apply event params on top if found
+    for folder in [r"Data/Param"] + ([r"Data/Event/Param"] if use_event_data else []):
+        for file in os.listdir(folder):
             file_name = os.path.splitext(file)[0]
-            game_param[file_name] = param(fr"Data/Event/Param/{file}")
+            game_param[file_name] = param(fr"{folder}/{file}")
 
 def load_text():
     global game_text
@@ -453,7 +447,7 @@ def load_text():
     if use_event_data:
         for file in os.listdir(r"Data/Event/Message"):
             file_name = os.path.splitext(file)[0]
-            game_text[file_name] = ET.parse(fr"Data/Event/Message/{file}").getroot()
+            game_text[file_name] = cElementTree.parse(fr"Data/Event/Message/{file}").getroot()
 
 def load_json():
     global mod_data
@@ -672,7 +666,7 @@ def add_new_spirit(spirit):
     for entry in game_param["ui_spirit_db"]["db_root"]:
         if entry["directory_id"].value > max_directory_id:
             max_directory_id = entry["directory_id"].value
-    max_directory_id = max(max_directory_id, 1520) + 1
+    max_directory_id = max(max_directory_id, 1528) + 1
     current_slot = mod_data["CustomSpirit"][spirit]["spirit_slot"].value
     directory_id = current_slot if use_event_data and current_slot >= 0 else max_directory_id
     #Append spirit entry
@@ -769,10 +763,10 @@ def gather_data():
         id = entry["ui_spirit_id"].value
         #Fill regular spirit list
         if entry["type"].value in [hash("spirits_type_attack"), hash("spirits_type_support")] and entry["is_rematch_target"].value:
-            spirit_list.append(id)
-        #Get all summonable spirits
+            std_spirit_list.append(id)
+        #Fill summonable spirit list
         if entry["summon_sp"].value:
-            summonable.append(id)
+            smn_spirit_list.append(id)
         #Get all spirit indexes
         spirit_to_index[id] = entry["save_no"].value
         #Get all spirit ranks
@@ -789,7 +783,7 @@ def gather_data():
         if "map_param" in param and not "dark" in param:
             for entry in game_param[param]["map_spot_tbl"]:
                 id = entry["spirit"].value
-                if id in spirit_list:
+                if id in std_spirit_list:
                     check = True
                     for key in spirit_logic:
                         #Is spirit already locked ?
@@ -858,8 +852,8 @@ def remove_dlc(fighter):
     mod_data["FighterBattle"].set_struct(temp_dict)
     #Remove DLC spirit
     for dlc in fighter_to_dlc.get(hash(fighter), []):
-        if dlc in spirit_list:
-            spirit_list.remove(dlc)
+        if dlc in std_spirit_list:
+            std_spirit_list.remove(dlc)
 
 def add_dlc_to_map(fighter):
     #Replace a chest by a DLC fighter
@@ -879,9 +873,9 @@ def randomize_spirit(b_fighter, b_spirit, b_master, b_boss):
     random.shuffle(values)
     fighter_replacement = dict(zip(fighter_dict, values))
     #Spirit
-    values = [element for element in spirit_list]
+    values = [element for element in std_spirit_list]
     random.shuffle(values)
-    spirit_replacement = dict(zip(spirit_list, values))
+    spirit_replacement = dict(zip(std_spirit_list, values))
     #Master
     values = list(master_to_properties.keys())
     random.shuffle(values)
@@ -947,8 +941,8 @@ def patch_boss_entities():
     #Increase Giga Bowser's size to make up for the bigger stage
     entry = get_param_entry_from_name(game_param["fighter_param"]["fighter_param_table"], "fighter_kind", "fighter_kind_koopag")
     entry["scale"].value *= 1.5
-    game_param["vl"]["param_special_n"][0]["fire_scale_min"].value *= 1.5
-    game_param["vl"]["param_special_n"][0]["fire_scale_max"].value *= 1.5
+    game_param["koopag-vl"]["param_special_n"][0]["fire_scale_min"].value *= 1.5
+    game_param["koopag-vl"]["param_special_n"][0]["fire_scale_max"].value *= 1.5
 
 def randomize_boss_gimmicks():
     split_dark_crazy_fights()
@@ -968,9 +962,19 @@ def randomize_boss_gimmicks():
                 chosen_gimmick["floor_place_id"].value = "preset1"
         for boss in boss_sublist:
             boss_to_gimmick[boss] = chosen_gimmick
+    #Apply changes in the battle param
     for entry in game_param["ui_spirits_battle_db"]["battle_data_tbl"]:
         if entry["battle_id"].value in boss_to_gimmick:
             merge_structs(entry, boss_to_gimmick[entry["battle_id"].value])
+    #Slumber floor causes softlocks with Galeem & Darkhon's summons
+    #Remove their final explosion delay to prevent it
+    if boss_to_gimmick[hash("kiila")]["stage_attr"].value == hash("sleep_floor"):
+        game_param["kiila-param"]["summon_fighter_effect_param"]["bomb_ready_frame"].value = 1
+    if boss_to_gimmick[hash("darz")]["stage_attr"].value == hash("sleep_floor"):
+        game_param["darz-param"]["summon_fighter_effect_param"]["bomb_ready_frame"].value = 1
+    if boss_to_gimmick[hash("final_stage3")]["stage_attr"].value == hash("sleep_floor"):
+        game_param["kiila-duet_param"]["summon_fighter_effect_param"]["bomb_ready_frame"].value = 1
+        game_param["darz-duet_param"]["summon_fighter_effect_param"]["bomb_ready_frame"].value = 1
 
 def is_compatible_gimmick(gimmick, battle_entry):
     #The true ending ignores all events for some reason
@@ -982,15 +986,16 @@ def is_compatible_gimmick(gimmick, battle_entry):
 
 def split_dark_crazy_fights():
     #Make unique battle ids for the 3 crazy hand fights in the dark realm for gimmick rando
+    char_list = ['a', 'c']
     #Act events
     param_list = list(game_param["spirits_campaign_act_param"]["act_tbl"])
     entry = get_param_entry_from_name(param_list, "hash", 0x134c238f64)
-    for char in ['a', 'c']:
+    for char in char_list:
         param_list.append(entry.clone())
         param_list[-1]["hash"].value           = f"dark_crazy_{char}_event_1"
         param_list[-1]["next_act_01"].value    = f"dark_crazy_{char}_event_2"
     entry = get_param_entry_from_name(param_list, "hash", 0x16479b1010)
-    for char in ['a', 'c']:
+    for char in char_list:
         param_list.append(entry.clone())
         param_list[-1]["hash"].value           = f"dark_crazy_{char}_event_2"
         param_list[-1]["event_arg_hash"].value = f"spot_crazy_{char}"
@@ -998,7 +1003,7 @@ def split_dark_crazy_fights():
     #Battle spots
     param_list = list(game_param["spirits_campaign_map_param_dark"]["map_spot_tbl"])
     entry = get_param_entry_from_name(param_list, "hash", "spot_crazy_b")
-    for char in ['a', 'c']:
+    for char in char_list:
         param_list.append(entry.clone())
         param_list[-1]["hash"].value      = f"spot_crazy_{char}"
         param_list[-1]["label"].value     = f"SPOT_CRAZY_{char.upper()}"
@@ -1021,7 +1026,7 @@ def split_dark_crazy_fights():
     #Battle data
     battle_list  = list(game_param["ui_spirits_battle_db"]["battle_data_tbl"])
     fighter_list = list(game_param["ui_spirits_battle_db"]["fighter_data_tbl"])
-    for char in ['a', 'c']:
+    for char in char_list:
         battle_list.append(get_param_entry_from_name(battle_list, "battle_id", "crazy_hand").clone())
         battle_list[-1]["battle_id"].value = f"crazy_hand_{char}"
         fighter_list.append(get_param_entry_from_name(fighter_list, "battle_id", "crazy_hand").clone())
@@ -1214,7 +1219,7 @@ def shorten_playthrough(length):
                     pass
                 elif entry["hash"].value in important:
                     pass
-                elif struct_contains(mod_data["FighterBattle"], id) or id in spirit_list or id in master_to_properties:
+                elif struct_contains(mod_data["FighterBattle"], id) or id in std_spirit_list or id in master_to_properties:
                     remove = True
                 #Proceed
                 if remove:
@@ -1279,7 +1284,7 @@ def randomize_rewards():
         if "map_param" in param:
             for entry in game_param[param]["map_spot_tbl"]:
                 if entry["type"].value == hash("spot_type_item") and not entry["item"].value in skip_list:
-                    entry["item"].value = random.choice(reward_type)
+                    entry["item"].value = random.choice(chest_item_list)
 
 def patch_requirement(spirit):
     #Determine logic behind key spirits
@@ -1347,7 +1352,7 @@ def patch_summon():
         id = entry["ui_spirit_id"].value
         if not id in all_replacement_invert:
             continue
-        if all_replacement_invert[id] in summonable:
+        if all_replacement_invert[id] in smn_spirit_list:
             #Get number of items required
             item_num   = random.choice(item_num_list)
             common_num = random.choice(common_num_list)
@@ -1357,7 +1362,7 @@ def patch_summon():
             #Patch entries
             for index in range(5):
                 if index < item_num - common_num:
-                    entry[f"summon_item{index + 1}"].value     = random.choice(spirit_list)
+                    entry[f"summon_item{index + 1}"].value     = random.choice(std_spirit_list)
                     entry[f"summon_item{index + 1}_num"].value = 1
                 elif index < item_num:
                     entry[f"summon_item{index + 1}"].value     = random.choice(common_list)
@@ -1391,9 +1396,9 @@ def merge_battles(source_battle, target_battle):
 def patch_text_entry(file, entry, text):
     #Create msbt patches directly when changing a string entry
     if not file in game_text:
-        game_text[file] = ET.Element("xmsbt")
-    entry = ET.SubElement(game_text[file], "entry", label=entry)
-    ET.SubElement(entry, "text").text = text
+        game_text[file] = cElementTree.Element("xmsbt")
+    entry = cElementTree.SubElement(game_text[file], "entry", label=entry)
+    cElementTree.SubElement(entry, "text").text = text
 
 def save_param(path):
     for param in game_param:
@@ -1408,7 +1413,7 @@ def save_floor(path):
 
 def save_text(path):
     for text in game_text:
-        tree = minidom.parseString(ET.tostring(game_text[text])).toprettyxml(encoding="utf-16", indent="    ")
+        tree = minidom.parseString(cElementTree.tostring(game_text[text])).toprettyxml(encoding="utf-16", indent="    ")
         with open(fr"{path}/ui/message/{text}.xmsbt", "wb") as filewriter:
             filewriter.write(tree)
 
@@ -1504,7 +1509,7 @@ def start_spirit(path):
     #Determine starting spirits
     spirit_in_wol = get_spirits_in_wol()
     start_spirits = []
-    spirit_pool = [element for element in spirit_list]
+    spirit_pool = [element for element in std_spirit_list]
     #One primary of each color
     for attr in ["atk", "def", "trw"]:
         chosen = random.choice(spirit_pool)
@@ -1547,7 +1552,7 @@ def get_spirits_in_wol():
     #Chest spirits
     for entry in game_param["spirits_campaign_item_param"]["item_tbl"]:
         id = entry["key"].value
-        if id in spirit_list:
+        if id in std_spirit_list:
             current_list.append(id)
     #Summonable spirits
     for entry in game_param["ui_spirit_db"]["db_root"]:
@@ -1557,7 +1562,7 @@ def get_spirits_in_wol():
     for index in range(5):
         for entry in game_param["ui_shop_db"][f"shop_spirit_adv_{index + 1}"]:
             id = entry["ui_spirit_id"].value
-            if id in spirit_list:
+            if id in std_spirit_list:
                 current_list.append(id)
     return current_list
 

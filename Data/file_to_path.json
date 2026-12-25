@@ -1,9 +1,11 @@
 {
   "darz-duet_param":                                 "boss/darz/param",
+  "darz-param":                                      "boss/darz/param",
   "kiila-duet_param":                                "boss/kiila/param",
+  "kiila-param":                                     "boss/kiila/param",
   "personality_param":                               "fighter/common/ai/param",
   "fighter_param":                                   "fighter/common/param",
-  "vl":                            	                 "fighter/koopag/param",
+  "koopag-vl":                            	         "fighter/koopag/param",
   "spirits_battle_event":                            "param/spirits",
   "spirits_battle_level_param":                      "param/spirits",
   "spirits_common":                                  "param/spirits",

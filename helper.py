@@ -1,7 +1,8 @@
 from pyprc import *
-import platform
-import sys
+
 import os
+import sys
+import platform
 
 IS_WINDOWS = platform.system() == "Windows"
 

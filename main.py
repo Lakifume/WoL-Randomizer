@@ -1,26 +1,23 @@
-import manager
-from helper import *
-
 from PySide6.QtCore import *
 from PySide6.QtGui import *
 from PySide6.QtWidgets import *
+from helper import *
 
+import manager
 import json
-import traceback
-import configparser
-import sys
 import random
-import math
-import re
-import os
 import shutil
-import requests
 import zipfile
 import tarfile
+import datetime
+import requests
 import subprocess
+import traceback
+import configparser
 
 PROJECT_NAME = "WoL Randomizer"
 CONFIG_PATH = r"Data/config.ini"
+SYSTEM_SAVE = "system_data.bin"
 
 config = configparser.ConfigParser()
 config.optionxform = str
@@ -41,11 +38,10 @@ class Signaller(QObject):
     error    = Signal(str)
 
 class Generate(QThread):
-    def __init__(self, seed, should_backup):
+    def __init__(self, seed):
         QThread.__init__(self)
         self.signaller = Signaller()
         self.seed = seed
-        self.should_backup = should_backup
     
     def run(self):
         try:
@@ -234,44 +230,35 @@ class Generate(QThread):
         
         if config.getboolean("Extra", "bResetSpirit"):
             
-            #Switch
+            #Gather save files to modify
+            save_file_list = []
             if config.getboolean("Platform", "bSwitch"):
-                    
-                #Backup save file
-                if self.should_backup:
-                    if not os.path.isdir("Backup"):
-                        os.makedirs("Backup")
-                    shutil.copyfile(config.get("Misc", "sSaveFile"), r"Backup/system_data.bin")
-                
-                #Modify save file
-                manager.reset_spirit(config.get("Misc", "sSaveFile"))
-                if config.getboolean("Extra", "bStartSpirit"):
-                    random.seed(self.seed)
-                    manager.start_spirit(config.get("Misc", "sSaveFile"))
-            
-            #Ryujinx
+                save_file_list.append(config.get("Misc", "sSaveFile"))
             elif config.getboolean("Platform", "bRyujinx"):
-                    
-                #The save directory name can differ between users
+                #On Ryujinx the save directory name can differ between users
                 half_path = f"{config.get("Misc", "sRyujinxFolder")}/bis/user/save"
                 for directory in os.listdir(half_path):
-                    full_path_0 = fr"{half_path}/{directory}/0/save_data/system_data.bin"
-                    full_path_1 = fr"{half_path}/{directory}/1/save_data/system_data.bin"
-                    if os.path.isfile(full_path_0):
-                
-                        #Backup save file
-                        if self.should_backup:
-                            if not os.path.isdir("Backup"):
-                                os.makedirs("Backup")
-                            shutil.copyfile(full_path_0, fr"Backup/{directory}/system_data.bin")
-                        
-                        #Modify save file
-                        manager.reset_spirit(full_path_0)
-                        manager.reset_spirit(full_path_1)
-                        if config.getboolean("Extra", "bStartSpirit"):
-                            random.seed(self.seed)
-                            manager.start_spirit(full_path_0)
-                            manager.start_spirit(full_path_1)
+                    #On Ryujinx all save files are doubled
+                    for index in range(2):
+                        full_path = fr"{half_path}/{directory}/{index}/save_data/{SYSTEM_SAVE}"
+                        if os.path.isfile(full_path):
+                            save_file_list.append(full_path)
+                    if save_file_list:
+                        break
+            
+            #Backup save file
+            if save_file_list:
+                if not os.path.isdir("Backup"):
+                    os.makedirs("Backup")
+                save_name, save_ext = os.path.splitext(SYSTEM_SAVE)
+                shutil.copyfile(save_file_list[0], fr"Backup/{save_name} {datetime.datetime.now()}{save_ext}")
+            
+            #Modify save file
+            for save_file in save_file_list:
+                manager.reset_spirit(save_file)
+                if config.getboolean("Extra", "bStartSpirit"):
+                    random.seed(self.seed)
+                    manager.start_spirit(save_file)
         
         self.signaller.progress.emit(1)
         self.signaller.finished.emit()
@@ -313,6 +300,7 @@ class Update(QThread):
         os.remove(r"Data/background.png")
         os.remove(r"Data/browse.png")
         os.remove(r"Data/config.ini")
+        os.remove(r"Data/file_to_path.json")
         
         #Extract zip
         
@@ -330,12 +318,12 @@ class Update(QThread):
         new_config = configparser.ConfigParser()
         new_config.optionxform = str
         new_config.read(CONFIG_PATH)
-        for each_section in new_config.sections():
-            for (each_key, each_val) in new_config.items(each_section):
-                if each_key == "sVersion":
+        for section in new_config.sections():
+            for key, val in new_config.items(section):
+                if key == "sVersion":
                     continue
                 try:
-                    new_config.set(each_section, each_key, config.get(each_section, each_key))
+                    new_config.set(section, key, config.get(section, key))
                 except (configparser.NoSectionError, configparser.NoOptionError):
                     continue
         with open(CONFIG_PATH, "w") as file_writer:
@@ -844,7 +832,7 @@ class Main(QGraphicsView):
                 return
         #Save file
         if config.getboolean("Platform", "bSwitch") and config.get("Misc", "sSaveFile"):
-            if not os.path.isfile(config.get("Misc", "sSaveFile")) or os.path.split(config.get("Misc", "sSaveFile"))[-1] != "system_data.bin":
+            if not os.path.isfile(config.get("Misc", "sSaveFile")) or os.path.split(config.get("Misc", "sSaveFile"))[-1] != SYSTEM_SAVE:
                 self.notify_error("Save file path invalid.")
                 return
         elif config.getboolean("Extra", "bResetSpirit") and config.getboolean("Platform", "bSwitch"):
@@ -866,12 +854,6 @@ class Main(QGraphicsView):
             if not self.seed:
                 return
         
-        #Prompt if backup save
-        if config.getboolean("Extra", "bResetSpirit"):
-            should_backup = QMessageBox.question(self, "Prompt", "Backup save file ?", QMessageBox.Yes | QMessageBox.No) == QMessageBox.Yes
-        else:
-            should_backup = False
-        
         #Start
         
         self.setEnabled(False)
@@ -881,7 +863,7 @@ class Main(QGraphicsView):
         self.progress_bar.setWindowTitle("Status")
         self.progress_bar.setWindowModality(Qt.WindowModal)
         
-        self.worker = Generate(self.seed, should_backup)
+        self.worker = Generate(self.seed)
         self.worker.signaller.progress.connect(self.progress_bar.setValue)
         self.worker.signaller.finished.connect(self.patch_finished)
         self.worker.signaller.error.connect(self.thread_failure)

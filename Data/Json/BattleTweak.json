@@ -11,7 +11,7 @@
   "eirika": {
     "enemy": [
       {},
-      {"fighter_kind": "ui_chara_master", "color": 7}
+      {"fighter_kind": "ui_chara_master", "color": 6}
     ]
   },
   "alucard": {
