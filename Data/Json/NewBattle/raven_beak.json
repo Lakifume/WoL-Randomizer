@@ -93,7 +93,7 @@
       "ability2": "slash_offense_up",
       "ability3": "energy_offense_up",
       "ability_personal": "none",
-      "use_spirit": true
+      "spirit_name": "raven_beak"
     }
   ]
 }

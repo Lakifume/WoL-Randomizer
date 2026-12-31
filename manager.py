@@ -503,8 +503,8 @@ def apply_default_tweaks():
     #Battle data
     for entry in game_param["ui_spirits_battle_db"]["battle_data_tbl"]:
         id = entry["battle_id"].value
-        if struct_contains(mod_data["FighterBattle"], id):
-            merge_structs(entry, mod_data["FighterBattle"][id])
+        if buffer := get_struct_value(mod_data["FighterBattle"], id):
+            merge_structs(entry, buffer)
             entry["stage_type"].value    = "final_stage"
             entry["item_table"].value    = "normal"
             entry["item_level"].value    = "no_item"
@@ -514,8 +514,8 @@ def apply_default_tweaks():
     #Enemy data
     for entry in game_param["ui_spirits_battle_db"]["fighter_data_tbl"]:
         id = entry["battle_id"].value
-        if struct_contains(mod_data["FighterBattle"], id):
-            merge_structs(entry, mod_data["FighterBattle"][id])
+        if buffer := get_struct_value(mod_data["FighterBattle"], id):
+            merge_structs(entry, buffer)
             entry["fly_rate"].value            = 1.0
             entry["enable_charge_final"].value = True
             entry["spirit_name"].value         = "none"
@@ -524,79 +524,56 @@ def apply_default_tweaks():
             entry["ability3"].value            = "none"
     #CUSTOM SPIRIT
     #Import custom spirit data
-    custom_spirits = mod_data["CustomSpirit"]
     existing_spirits = []
     for entry in game_param["ui_spirit_db"]["db_root"]:
         id = entry["ui_spirit_id"].value
-        if struct_contains(custom_spirits, id):
+        if buffer := get_struct_value(mod_data["CustomSpirit"], id):
             existing_spirits.append(id)
-            merge_structs(entry, custom_spirits[id])
-            patch_text_entry("msg_spirits", f"spi_{custom_spirits[id]["spirit_string"].value}", custom_spirits[id]["display_name"].value)
+            merge_structs(entry, buffer)
+            patch_text_entry("msg_spirits", f"spi_{buffer["spirit_string"].value}", buffer["display_name"].value)
             update_appear_condition(entry)
-            change_directory_id(entry["directory_id"].value, custom_spirits[id]["spirit_slot"].value)
-            fix_spirit_stand_pos(id,  custom_spirits[id]["center_x"].value,      custom_spirits[id]["center_y"].value)
-            fix_spirit_effect_pos(id, custom_spirits[id]["similar_shape"].value, custom_spirits[id]["effect_offset_x"].value, custom_spirits[id]["effect_offset_y"].value)
+            change_directory_id(entry["directory_id"].value, buffer["spirit_slot"].value)
+            fix_spirit_stand_pos(id,  buffer["center_x"].value,      buffer["center_y"].value)
+            fix_spirit_effect_pos(id, buffer["similar_shape"].value, buffer["effect_offset_x"].value, buffer["effect_offset_y"].value)
         #Make added spirit fights rematchable and non-enhanceable
-        if struct_contains(mod_data["CustomBattle"], id):
+        if get_struct_value(mod_data["CustomBattle"], id):
             entry["evolve_src"].value        = "0"
             entry["is_board_appear"].value   = True
             entry["is_rematch_target"].value = True
     #If spirit doesn't exist then create it
-    for key, val in custom_spirits:
+    for key, val in mod_data["CustomSpirit"]:
         if not key in existing_spirits:
             add_new_spirit(key)
     #CUSTOM BATTLE
     #Import custom battle data
-    custom_battles = param.struct(list(mod_data["CustomBattle"]) + list(mod_data["BattleTweak"]))
-    #Battle data
-    for entry in game_param["ui_spirits_battle_db"]["battle_data_tbl"]:
+    import_battle_list(mod_data["CustomBattle"])
+    #Add battles for DLC overrides
+    for entry in game_param["ui_spirit_db"]["db_root"]:
+        id = entry["ui_spirit_id"].value
+        if buffer := get_struct_value(mod_data["BattleDLC"], id):
+            merge_structs(entry, buffer)
+    #
+    current_param = game_param["ui_spirits_battle_db"]["battle_data_tbl"]
+    new_list = list(current_param)
+    for entry in current_param:
         id = entry["battle_id"].value
-        if struct_contains(custom_battles, id):
-            merge_structs(entry, custom_battles[id])
-    #Enemy data
-    #Add or remove enemy entries as needed
-    count = 1
-    new_list = []
-    previous_id = ""
-    current_param = game_param["ui_spirits_battle_db"]["fighter_data_tbl"]
-    
-    for index, entry in enumerate(list(current_param) + [None]):
-        current_id = entry["battle_id"].value if entry else ""
-        
-        current_depth = 0
-        current_enemy_list = []
-        if struct_contains(custom_battles, current_id):
-            current_depth += 1
-            if struct_contains(custom_battles[current_id], "enemy"):
-                current_depth += 1
-                current_enemy_list = custom_battles[current_id]["enemy"]
-        
-        previous_depth = 0
-        previous_enemy_list = []
-        if struct_contains(custom_battles, previous_id):
-            previous_depth += 1
-            if struct_contains(custom_battles[previous_id], "enemy"):
-                previous_depth += 1
-                previous_enemy_list = custom_battles[previous_id]["enemy"]
-        
-        if current_id == previous_id:
-            count += 1
-            if current_depth > 1 and count > len(current_enemy_list):
-                continue
-        else:
-            for subindex in range(len(previous_enemy_list) - count):
-                new_entry = current_param[index - 1].clone()
-                merge_battles(new_entry, previous_enemy_list[count + subindex])
-                new_list.append(new_entry)
-            count = 1
-            previous_id = current_id
-        
-        if current_depth > 1:
-            merge_battles(entry, current_enemy_list[count - 1])
-        new_list.append(entry)
-    
-    new_list.pop()
+        if buffer := get_struct_value(mod_data["BattleDLC"], id):
+            new_entry = entry.clone()
+            new_entry["battle_id"].value = buffer["replace_battle_id"].value
+            new_list.append(new_entry)
     current_param.set_list(new_list)
+    #
+    current_param = game_param["ui_spirits_battle_db"]["fighter_data_tbl"]
+    new_list = list(current_param)
+    for entry in current_param:
+        id = entry["battle_id"].value
+        if buffer := get_struct_value(mod_data["BattleDLC"], id):
+            new_entry = entry.clone()
+            new_entry["battle_id"].value = buffer["replace_battle_id"].value
+            new_list.append(new_entry)
+    current_param.set_list(new_list)
+    #
+    import_battle_list(mod_data["BattleTweak"])
     #CPU personality
     new_list = list(game_param["personality_param"]["cp_personality"])
     for key, val in mod_data["CustomCPU"]:
@@ -610,8 +587,8 @@ def apply_default_tweaks():
     for entry in game_param["ui_spirits_battle_db"]["fighter_data_tbl"]:
         id = entry["battle_id"].value
         fighter = entry["fighter_kind"].value
-        if struct_contains(mod_data["Skin"], fighter) and not struct_contains(mod_data["FighterBattle"], id):
-            entry["color"].value = mod_data["Skin"][fighter][entry["color"].value].value
+        if (buffer := get_struct_value(mod_data["Skin"], fighter)) and not get_struct_value(mod_data["FighterBattle"], id):
+            entry["color"].value = buffer[entry["color"].value].value
     #MISC
     #Decrease downtime and slightly increase health on the true final boss so that it isn't easier than the standalone versions
     for boss in ["kiila", "darz"]:
@@ -660,7 +637,7 @@ def apply_default_tweaks():
     patch_text_entry("msg_name", "nam_spirits_rule_dark",                        "Dark Shift")
 
 def add_new_spirit(spirit):
-    has_battle = struct_contains(mod_data["CustomBattle"], spirit)
+    has_battle = bool(get_struct_value(mod_data["CustomBattle"], spirit))
     #Only allow the spirit to use a middle slot if event spirits are in
     max_directory_id = 0
     for entry in game_param["ui_spirit_db"]["db_root"]:
@@ -743,37 +720,34 @@ def fix_spirit_stand_pos(spirit, center_x, center_y):
 
 def fix_spirit_effect_pos(old_layout, new_layout, offset_x, offset_y):
     #Position graphical spirit effects based on another spirit of similar shape
-    data = []
+    buffer = []
     entry = get_param_entry_from_name(game_param["ui_spirit_layout_db"]["db_root"], "ui_spirit_layout_id", new_layout)
     effect_num = entry["effect_num"].value
     for index in range(15):
-        data.append((
+        buffer.append((
             entry[f"effect_pos_{index}_x"].value,
             entry[f"effect_pos_{index}_y"].value
         ))
     entry = get_param_entry_from_name(game_param["ui_spirit_layout_db"]["db_root"], "ui_spirit_layout_id", old_layout)
     entry["effect_num"].value = effect_num
     for index in range(15):
-        entry[f"effect_pos_{index}_x"].value = data[index][0] + offset_x
-        entry[f"effect_pos_{index}_y"].value = data[index][1] + offset_y
+        entry[f"effect_pos_{index}_x"].value = buffer[index][0] + offset_x
+        entry[f"effect_pos_{index}_y"].value = buffer[index][1] + offset_y
 
 def gather_data():
     #List spirits
     for entry in game_param["ui_spirit_db"]["db_root"]:
         id = entry["ui_spirit_id"].value
         #Fill regular spirit list
-        if entry["type"].value in [hash("spirits_type_attack"), hash("spirits_type_support")] and entry["is_rematch_target"].value:
+        if entry["is_rematch_target"].value and entry["type"].value in [hash("spirits_type_attack"), hash("spirits_type_support")]:
             std_spirit_list.append(id)
         #Fill summonable spirit list
         if entry["summon_sp"].value:
             smn_spirit_list.append(id)
-        #Get all spirit indexes
+        #Get various spirit properties
         spirit_to_index[id] = entry["save_no"].value
-        #Get all spirit ranks
         spirit_to_rank[id]  = entry["rank"].value
-        #Get all spirit types
         spirit_to_type[id]  = entry["type"].value
-        #Get all spirit colors
         spirit_to_color[id] = entry["attr"].value
     #Get all battle powers
     for entry in game_param["ui_spirits_battle_db"]["battle_data_tbl"]:
@@ -804,7 +778,7 @@ def rebalance_fs_meter():
         entry["by_attack_mul"].value = 5
         entry["damage_mul"].value    = 0
 
-def no_dlc_unlock():
+def disable_dlc_unlock():
     #Remove the auto unlock of DLC characters
     game_param["spirits_campaign_common_param"]["unlock_dlc_fighter_count"].value = 999
 
@@ -837,7 +811,7 @@ def nerf_snacks():
     game_param["spirits_common"]["item_s_exp_value"].value /= 5
 
 def remove_dlc(fighter):
-    #Remove DLC fighter from the pool
+    #Remove a DLC fighter from the pool
     found = False
     temp_dict= dict(mod_data["FighterBattle"])
     for key, val in mod_data["FighterBattle"]:
@@ -850,7 +824,7 @@ def remove_dlc(fighter):
             del temp_dict[key]
     temp_dict = [(key, val) for key, val in temp_dict.items()]
     mod_data["FighterBattle"].set_struct(temp_dict)
-    #Remove DLC spirit
+    #Remove corresponding DLC spirits
     for dlc in fighter_to_dlc.get(hash(fighter), []):
         if dlc in std_spirit_list:
             std_spirit_list.remove(dlc)
@@ -858,22 +832,23 @@ def remove_dlc(fighter):
 def add_dlc_to_map(fighter):
     #Replace a chest by a DLC fighter
     map, spot = fighter_to_spot[hash(fighter)]
-    entry = get_param_entry_from_name(game_param[f"spirits_campaign_map_param_{map.decode()}"]["map_spot_tbl"], "hash", spot)
+    map = map.decode()
+    entry = get_param_entry_from_name(game_param[f"spirits_campaign_map_param_{map}"]["map_spot_tbl"], "hash", spot)
     entry["type"].value         = "spot_type_fighter"
     entry["spirit"].value       = fighter
     entry["battle_id"].value    = "-1"
-    entry["sub_type"].value     = "spot_fighter_type_dark" if "dark" in map.decode() else "spot_fighter_type_light"
+    entry["sub_type"].value     = "spot_fighter_type_dark" if "dark" in map else "spot_fighter_type_light"
     entry["item"].value         = ""
     entry["model_degree"].value = 0
 
-def randomize_spirit(b_fighter, b_spirit, b_master, b_boss):
+def randomize_spirits(b_fighter, b_spirit, b_master, b_boss):
     #Fighter
     fighter_dict = create_fighter_dict()
     values = list(fighter_dict.values())
     random.shuffle(values)
     fighter_replacement = dict(zip(fighter_dict, values))
     #Spirit
-    values = [element for element in std_spirit_list]
+    values = [item for item in std_spirit_list]
     random.shuffle(values)
     spirit_replacement = dict(zip(std_spirit_list, values))
     #Master
@@ -914,6 +889,7 @@ def create_fighter_dict():
     return dict(zip(old_fighter_pool, new_fighter_pool))
 
 def randomize_mii_specials():
+    #Randomize special move selection for Miis used in fighter-unlock battles
     for entry in game_param["ui_spirits_battle_db"]["fighter_data_tbl"]:
         id = entry["battle_id"].value
         if id in [hash("mii_brawler_ssb"), hash("mii_swordfighter_ssb"), hash("mii_gunner_ssb")]:
@@ -931,7 +907,7 @@ def patch_boss_entities():
     entry = get_param_entry_from_name(game_param["ui_spirits_battle_db"]["battle_data_tbl"], "battle_id", "giga_bawser")
     entry["ui_stage_id"].value = "ui_stage_result_stage"
     entry["stage_additional_setting"].value = 0
-    #This stage ID does not exist in vanilla so it needs to be created
+    #This stage ID does not exist in the base game so it needs to be created
     new_entry = get_param_entry_from_name(game_param["ui_stage_db"]["db_root"], "ui_stage_id", "ui_stage_setting_stage").clone()
     param_list_append(game_param["ui_stage_db"]["db_root"], new_entry)
     new_entry["ui_stage_id"].value           = "ui_stage_result_stage"
@@ -958,8 +934,7 @@ def randomize_boss_gimmicks():
         chosen_gimmick = random.choice(valid_gimmicks).clone()
         #Only use different presets for the final stage
         if entry["ui_stage_id"].value != hash("ui_stage_boss_final3"):
-            if struct_contains(chosen_gimmick, "floor_place_id"):
-                chosen_gimmick["floor_place_id"].value = "preset1"
+            set_struct_value(chosen_gimmick, "floor_place_id", "preset1")
         for boss in boss_sublist:
             boss_to_gimmick[boss] = chosen_gimmick
     #Apply changes in the battle param
@@ -967,12 +942,16 @@ def randomize_boss_gimmicks():
         if entry["battle_id"].value in boss_to_gimmick:
             merge_structs(entry, boss_to_gimmick[entry["battle_id"].value])
     #Slumber floor causes softlocks with Galeem & Darkhon's summons
-    #Remove their final explosion delay to prevent it
-    if boss_to_gimmick[hash("kiila")]["stage_attr"].value == hash("sleep_floor"):
-        game_param["kiila-param"]["summon_fighter_effect_param"]["bomb_ready_frame"].value = 1
-    if boss_to_gimmick[hash("darz")]["stage_attr"].value == hash("sleep_floor"):
-        game_param["darz-param"]["summon_fighter_effect_param"]["bomb_ready_frame"].value = 1
-    if boss_to_gimmick[hash("final_stage3")]["stage_attr"].value == hash("sleep_floor"):
+    #Remove the delay on their final explosion to prevent it
+    for boss in ["kiila", "kiila_1st", "kiila_twilight"]:
+        if get_struct_value(boss_to_gimmick[hash(boss)], "stage_attr") == hash("sleep_floor"):
+            game_param["kiila-param"]["summon_fighter_effect_param"]["bomb_ready_frame"].value = 1
+            break
+    for boss in ["darz", "darz_1st", "darz_twilight"]:
+        if get_struct_value(boss_to_gimmick[hash(boss)], "stage_attr") == hash("sleep_floor"):
+            game_param["darz-param"]["summon_fighter_effect_param"]["bomb_ready_frame"].value = 1
+            break
+    if get_struct_value(boss_to_gimmick[hash("final_stage3")], "stage_attr") == hash("sleep_floor"):
         game_param["kiila-duet_param"]["summon_fighter_effect_param"]["bomb_ready_frame"].value = 1
         game_param["darz-duet_param"]["summon_fighter_effect_param"]["bomb_ready_frame"].value = 1
 
@@ -980,7 +959,7 @@ def is_compatible_gimmick(gimmick, battle_entry):
     #The true ending ignores all events for some reason
     if battle_entry["battle_id"].value == hash("final_stage3"):
         for index in range(3):
-            if struct_contains(gimmick, f"event{index + 1}_type"):
+            if get_struct_value(gimmick, f"event{index + 1}_type"):
                 return False
     return True
 
@@ -1035,6 +1014,7 @@ def split_dark_crazy_fights():
     game_param["ui_spirits_battle_db"]["fighter_data_tbl"].set_list(fighter_list)
 
 def randomize_skill():
+    skill_entries = []
     argument_list = [
         "node_index",
         "connection0",
@@ -1044,7 +1024,6 @@ def randomize_skill():
         "connection4",
         "connection_count"
     ]
-    skill_entries = []
     #List all skill entries for later
     for entry in game_param["ui_campaign_skill_db"]["db_root"]:
         if entry["spirits_ability_id"].value != hash("none"):
@@ -1054,40 +1033,40 @@ def randomize_skill():
         if entry["spirits_ability_id"].value != hash("none"):
             merge_structs(entry, pick_and_remove(skill_entries))
 
-def rebalance_spirit(is_boss_shuffle):
+def update_spirit_balance(is_boss_shuffle):
     #SPIRIT
     for entry in game_param["ui_spirit_db"]["db_root"]:
         #Check ID and evolve from
         id     = entry["ui_spirit_id"].value
         origin = entry["evolve_src"].value
-        #Get multiplier and rank
+        #For bosses get rank difference between original and replacement
         if is_boss_shuffle and id in spirit_to_boss:
-            #Get rank difference between original and replacement
             new_boss = spirit_to_boss[id]
             old_boss = all_replacement_invert[new_boss]
             difference = boss_to_properties[old_boss][2] - boss_to_properties[new_boss][2]
             star_index = rank_list.index(spirit_to_rank[id]) + difference
-        elif not id in all_replacement_invert and not origin in all_replacement_invert:
-            continue
-        elif origin == hash("0"):
-            star_index = rank_list.index(spirit_to_rank[all_replacement_invert[id]])
-        else:
-            #Get rank difference between original and upgraded
+        #For summonables get rank difference between original and upgraded
+        elif origin != hash("0") and origin in all_replacement_invert:
             difference = rank_list.index(spirit_to_rank[id]) - rank_list.index(spirit_to_rank[origin])
             star_index = rank_list.index(spirit_to_rank[all_replacement_invert[origin]]) + difference
-            #Stars must be in range
             star_index = max(min(star_index, len(rank_list)-1), 0)
+        #For all other spirits inherit the rank from the original
+        elif id in all_replacement_invert:
+            star_index = rank_list.index(spirit_to_rank[all_replacement_invert[id]])
+        else:
+            continue
         #Change rank
-        entry["rank"].value = rank_list[star_index]
+        new_rank = rank_list[star_index]
+        entry["rank"].value = new_rank
         update_appear_condition(entry)
         #Base fighter and master spirits on battle power
-        if struct_contains(mod_data["FighterBattle"], id) or id in master_to_properties:
+        if get_struct_value(mod_data["FighterBattle"], id) or id in master_to_properties:
             multiplier = spirit_to_power[all_replacement_invert[id]]/spirit_to_power[id]
         #Base regular spirits on rank
         else:
-            multiplier = rank_to_intensity[entry["rank"].value]/rank_to_intensity[spirit_to_rank[id]]
+            multiplier = rank_to_intensity[new_rank]/rank_to_intensity[spirit_to_rank[id]]
         #Multiply spirit stats
-        if entry["type"].value         == hash("spirits_type_attack"):
+        if entry["type"].value == hash("spirits_type_attack"):
             entry["base_attack"].value  = round(entry["base_attack"].value  * multiplier ** 0.6)
             entry["max_attack"].value   = round(entry["max_attack"].value   * multiplier ** 0.6)
             entry["base_defense"].value = round(entry["base_defense"].value * multiplier ** 0.6)
@@ -1110,39 +1089,34 @@ def rebalance_spirit(is_boss_shuffle):
     #BATTLE
     for entry in game_param["ui_spirits_battle_db"]["battle_data_tbl"]:
         #Check ID with potential override
-        if entry["battle_id"].value in spirit_override:
-            id = spirit_override[entry["battle_id"].value]
-        else:
-            id = entry["battle_id"].value
+        id = spirit_override.get(entry["battle_id"].value, entry["battle_id"].value)
         #Skip if not randomized
         if not id in all_replacement_invert:
             continue
         #Base fighter and master spirits on battle power
-        if struct_contains(mod_data["FighterBattle"], id) or id in master_to_properties:
+        if get_struct_value(mod_data["FighterBattle"], id) or id in master_to_properties:
             multiplier = spirit_to_power[all_replacement_invert[id]]/spirit_to_power[id]
         #Base regular spirit on rank
         else:
-            multiplier = rank_to_intensity[spirit_to_rank[all_replacement_invert[id]]]/rank_to_intensity[spirit_to_rank[id]]
+            new_rank = spirit_to_rank[all_replacement_invert[id]]
+            multiplier = rank_to_intensity[new_rank]/rank_to_intensity[spirit_to_rank[id]]
         #Multiply battle stats
         entry["battle_power"].value = round(entry["battle_power"].value * multiplier ** 1.0)
-        #Make stats multiples of specific numbers
         entry["battle_power"].value = round(entry["battle_power"].value/100)*100
     #FIGHTER
     for entry in game_param["ui_spirits_battle_db"]["fighter_data_tbl"]:
         #Check ID with potential override
-        if entry["battle_id"].value in spirit_override:
-            id = spirit_override[entry["battle_id"].value]
-        else:
-            id = entry["battle_id"].value
+        id = spirit_override.get(entry["battle_id"].value, entry["battle_id"].value)
         #Skip if not randomized
         if not id in all_replacement_invert:
             continue
         #Base fighter and master spirits on battle power
-        if struct_contains(mod_data["FighterBattle"], id) or id in master_to_properties:
+        if get_struct_value(mod_data["FighterBattle"], id) or id in master_to_properties:
             multiplier = spirit_to_power[all_replacement_invert[id]]/spirit_to_power[id]
         #Base regular spirit on rank
         else:
-            multiplier = rank_to_intensity[spirit_to_rank[all_replacement_invert[id]]]/rank_to_intensity[spirit_to_rank[id]]
+            new_rank = spirit_to_rank[all_replacement_invert[id]]
+            multiplier = rank_to_intensity[new_rank]/rank_to_intensity[spirit_to_rank[id]]
         #Multiply enemy stats
         attack  = round(entry["attack"].value  * multiplier ** 1.0)
         defense = round(entry["defense"].value * multiplier ** 1.2)
@@ -1161,93 +1135,86 @@ def rebalance_spirit(is_boss_shuffle):
 
 def shorten_playthrough(length):
     #Create shorter playthroughs by removing spirit spots at random
-    irrelevent = hash_var([
-        "",
+    spirits_to_remove = []
+    spirits_to_keep   = []
+    cloud_spots  = []
+    cloud_events = hash_var([
         "spot_blind_flag_002",
-        "spot_blind_flag_013",
         "spot_blind_flag_004",
+        "spot_blind_flag_013",
         "spot_blind_flag_020"
     ])
-    remove_list = []
-    keep_list   = []
+    tutorial_events = hash_var([
+        0x0f33c7168e,
+        0x0f43ade201,
+        0x0fdaa4b3bb
+    ])
     for param in game_param:
         if "map_param" in param:
-            important   = []
-            tutorial    = []
+            cloud_spots.clear()
             if param == "spirits_campaign_map_param_light":
                 #One spot to uncover all clouds
-                important.append(hash("sp01_02"))
+                cloud_spots.append(hash("sp01_02"))
                 for entry in game_param[param]["map_blind_tbl"]:
                     entry["chain_spot_01"].value = "sp01_02"
                     for index in range(9):
-                        entry["chain_spot_" + "{:02d}".format(index + 2)].value = ""
-                #Button prompt tutorials
-                tutorial.append(hash("sp01_01"))
-                tutorial.append(hash("fig01_01"))
-                tutorial.append(hash("fig01_02"))
-                tutorial.append(hash("fig01_03"))
-                tutorial.append(hash("fig01_04"))
+                        entry[f"chain_spot_{(index + 2):02d}"].value = ""
             if param == "spirits_campaign_map_param_dark":
-                #One spot to uncover all top clouds
-                important.append(hash("sp52_01"))
-                for index in range(7):
-                    game_param[param]["map_blind_tbl"][index]["chain_spot_01"].value = "sp52_01"
-                    for subindex in range(9):
-                        game_param[param]["map_blind_tbl"][index]["chain_spot_" + "{:02d}".format(subindex + 2)].value = ""
-                #One spot to uncover all left clouds
-                important.append(hash("sp53_01"))
-                for index in range(5):
-                    game_param[param]["map_blind_tbl"][index + 7]["chain_spot_01"].value = "sp53_01"
-                    for subindex in range(9):
-                        game_param[param]["map_blind_tbl"][index + 7]["chain_spot_" + "{:02d}".format(subindex + 2)].value = ""
-                #One spot to uncover all right clouds
-                important.append(hash("sp_54_01"))
-                for index in range(5):
-                    game_param[param]["map_blind_tbl"][index + 7 + 5]["chain_spot_01"].value = "sp_54_01"
-                    for subindex in range(9):
-                        game_param[param]["map_blind_tbl"][index + 7 + 5]["chain_spot_" + "{:02d}".format(subindex + 2)].value = ""
+                #Three spots to uncover all clouds
+                for spot, num, shift in [("sp52_01", 7, 0), ("sp53_01", 5, 7), ("sp_54_01", 5, 12)]:
+                    cloud_spots.append(hash(spot))
+                    for index in range(num):
+                        entry = game_param[param]["map_blind_tbl"][index + shift]
+                        entry["chain_spot_01"].value = spot
+                        for subindex in range(9):
+                            entry[f"chain_spot_{(subindex + 2):02d}"].value = ""
             #Remove spirits spots for shorter length
             for entry in game_param[param]["map_spot_tbl"]:
                 id = entry["spirit"].value
-                remove = False
                 #Determine if the spirit must be removed
-                if id in keep_list:
-                    pass
-                elif id in remove_list:
-                    remove = True
+                if id in spirits_to_keep:
+                    should_remove = False
+                elif id in spirits_to_remove:
+                    should_remove = True
                 elif random.randint(1, 5) <= length:
-                    pass
-                elif entry["hash"].value in important:
-                    pass
-                elif struct_contains(mod_data["FighterBattle"], id) or id in std_spirit_list or id in master_to_properties:
-                    remove = True
+                    should_remove = False
+                elif entry["hash"].value in cloud_spots:
+                    should_remove = False
+                elif get_struct_value(mod_data["FighterBattle"], id) or id in std_spirit_list or id in master_to_properties:
+                    should_remove = True
+                else:
+                    should_remove = False
                 #Proceed
-                if remove:
+                if should_remove:
+                    #Remove spirit from map
+                    entry["type"].value = "spot_type_space"
+                    #Determine if the spirit spawns from a valid event
+                    has_condition = False
+                    for index in range(5):
+                        current_condition = entry[f"active_condition_spot_{(index + 1):02d}"].value
+                        if current_condition != hash("") and not current_condition in cloud_events:
+                            has_condition = True
+                            break
+                    #Keep a random food item if the spirit spawns from event
+                    entry["sub_type"].value = f"spot_space_type_obj_food_{random.randint(1, 25):03d}" if has_condition else ""
+                    #Disable the last map event that shifts the balance
+                    if entry["act_hash_clear"].value == hash(0x1838832598):
+                        entry["act_hash_clear"].value = ""
+                    #Remove the button prompt for the few tutorial spots
+                    if entry["act_hash_decide"].value in tutorial_events:
+                        entry["act_hash_decide"].value = ""
+                    #Remove corresponding master activity
+                    if id in master_to_properties:
+                        for index in master_to_properties[id][2]:
+                            game_param[param]["map_spot_tbl"][index]["sub_type"].value = ""
                     #Remove spirit from logic
                     for key in spirit_logic:
                         if id in spirit_logic[key][b"spirit"]:
                             spirit_logic[key][b"spirit"].remove(id)
-                    #Remove spirit from map
-                    entry["type"].value = "spot_type_space"
-                    #Keep a random food item if the spirit spawns from event
-                    if entry["active_condition_spot_01"].value in irrelevent:
-                        entry["sub_type"].value = ""
-                    else:
-                        entry["sub_type"].value = f"spot_space_type_obj_food_{random.randint(1, 25):03d}"
-                    #Disable the last map event
-                    if entry["act_hash_clear"].value == hash(0x1838832598):
-                        entry["act_hash_clear"].value = ""
-                    #Remove the button promptfor the few tutorial spots
-                    if entry["hash"].value in tutorial:
-                        entry["act_hash_decide"].value = ""
-                    #Remove corresponding master activity too
-                    if id in master_to_properties:
-                        for index in master_to_properties[id][2]:
-                            game_param[param]["map_spot_tbl"][index]["sub_type"].value = ""
                     #Keep spirit status in memory
-                    remove_list.append(id)
+                    spirits_to_remove.append(id)
                 else:
-                    keep_list.append(id)
+                    spirits_to_keep.append(id)
 
 def patch_spot():
     #Apply shuffled changes to all spirit spots
@@ -1269,16 +1236,15 @@ def patch_spot():
                 #Change the corresponding rewards for boss characters
                 if id in map_spot_to_boss:
                     if map_spot_to_boss[id] in all_replacement:
+                        spirit, reward, index = boss_to_properties[all_replacement[map_spot_to_boss[id]]]
+                        entry["spirit"].value = spirit
+                        entry["item"].value   = reward
                         #Battle ID must remain the same
                         if entry["battle_id"].value == hash("-1"):
                             entry["battle_id"].value = id
-                        entry["spirit"].value = boss_to_properties[all_replacement[map_spot_to_boss[id]]][0]
-                        entry["item"].value   = boss_to_properties[all_replacement[map_spot_to_boss[id]]][1]
 
 def randomize_rewards():
-    skip_list = []
-    for index in range(10):
-        skip_list.append(hash("spirit_" + "{:02d}".format(index + 1)))
+    skip_list = [hash(f"spirit_{(index + 1):02d}") for index in range(10)]
     #Randomize standard pickups found in chests
     for param in game_param:
         if "map_param" in param:
@@ -1286,38 +1252,34 @@ def randomize_rewards():
                 if entry["type"].value == hash("spot_type_item") and not entry["item"].value in skip_list:
                     entry["item"].value = random.choice(chest_item_list)
 
-def patch_requirement(spirit):
+def patch_requirement():
     #Determine logic behind key spirits
     barrier = list(spirit_logic)
     barrier.remove(hash("none"))
     random.shuffle(barrier)
     #If a barrier doesn't lock anything append it at the end
-    for key in spirit_logic:
-        if key == hash("none"):
-            continue
-        if not spirit_logic[key][b"spirit"]:
+    for key, val in spirit_logic.items():
+        if not val[b"spirit"] and key != hash("none"):
             barrier.remove(key)
             barrier.append(key)
     #Assign keys
     for key in barrier:
-        spirit_logic[key][b"key"] = pick_and_remove(spirit_logic[hash("none")][b"spirit"])
+        key_logic = spirit_logic[key]
+        key_logic[b"key"] = pick_and_remove(spirit_logic[hash("none")][b"spirit"])
         #Checking if barrier is locked behind another barrier
-        if spirit_logic[spirit_logic[key][b"lock"]][b"spirit"]:
-            lock = spirit_logic[key][b"lock"]
-        else:
-            lock = hash("none")
-        spirit_logic[lock][b"spirit"].extend(spirit_logic[key][b"spirit"])
-        spirit_logic[lock][b"spirit"] = list(dict.fromkeys(spirit_logic[lock][b"spirit"]))
-        spirit_logic[key][b"spirit"].clear()
+        lock = key_logic[b"lock"] if spirit_logic[key_logic[b"lock"]][b"spirit"] else hash("none")
+        lock_logic = spirit_logic[lock]
+        lock_logic[b"spirit"].extend(key_logic[b"spirit"])
+        lock_logic[b"spirit"] = list(dict.fromkeys(lock_logic[b"spirit"]))
+        key_logic[b"spirit"].clear()
     #Change blockade spirit requirements to reflect the logic
     for entry in game_param["spirits_campaign_barrier_param"]["barrier_tbl"]:
         id = entry["spirit_01"].value
-        if id == hash(""):
-            continue
-        key = spirit_logic[id][b"key"]
-        entry["spirit_01"].value = all_replacement[key] if spirit else key
-        for index in range(9):
-            entry["spirit_" + "{:02d}".format(index + 2)].value = ""
+        if id != hash(""):
+            key = spirit_logic[id][b"key"]
+            entry["spirit_01"].value = all_replacement.get(key, key)
+            for index in range(9):
+                entry[f"spirit_{(index + 2):02d}"].value = ""
 
 def patch_reward():
     #Change spirits that are found directly in chests
@@ -1388,10 +1350,56 @@ def patch_master_element():
             entry["obj_effect_hash_out"].value           = f"cp_map_{element}spirits_release"
     #This however does not affect the intro animations, maybe those are hardcoded
 
-def merge_battles(source_battle, target_battle):
-    merge_structs(source_battle, target_battle)
-    if struct_contains(target_battle, "use_spirit"):
-        source_battle["spirit_name"].value = source_battle["battle_id"].value if target_battle["use_spirit"].value else "none"
+def import_battle_list(battle_list):
+    #Battle data
+    for entry in game_param["ui_spirits_battle_db"]["battle_data_tbl"]:
+        id = entry["battle_id"].value
+        if buffer := get_struct_value(battle_list, id):
+            merge_structs(entry, buffer)
+    #Enemy data
+    #Add or remove enemy entries as needed
+    count = 1
+    new_list = []
+    previous_id = ""
+    current_param = game_param["ui_spirits_battle_db"]["fighter_data_tbl"]
+    
+    for index, entry in enumerate(list(current_param) + [None]):
+        current_id = entry["battle_id"].value if entry else ""
+        
+        current_depth = 0
+        current_enemy_list = []
+        if buffer := get_struct_value(battle_list, current_id):
+            current_depth += 1
+            if subbuffer := get_struct_value(buffer, "enemy"):
+                current_depth += 1
+                current_enemy_list = subbuffer
+        
+        previous_depth = 0
+        previous_enemy_list = []
+        if buffer := get_struct_value(battle_list, previous_id):
+            previous_depth += 1
+            if subbuffer := get_struct_value(buffer, "enemy"):
+                previous_depth += 1
+                previous_enemy_list = subbuffer
+        
+        if current_id == previous_id:
+            count += 1
+            if current_depth > 1 and count > len(current_enemy_list):
+                continue
+        else:
+            for subindex in range(len(previous_enemy_list) - count):
+                new_entry = current_param[index - 1].clone()
+                merge_structs(new_entry, previous_enemy_list[count + subindex])
+                new_list.append(new_entry)
+            count = 1
+            previous_id = current_id
+        
+        if current_depth > 1:
+            merge_structs(entry, current_enemy_list[count - 1])
+        new_list.append(entry)
+    
+    new_list.pop()
+    current_param.set_list(new_list)
 
 def patch_text_entry(file, entry, text):
     #Create msbt patches directly when changing a string entry
@@ -1400,24 +1408,24 @@ def patch_text_entry(file, entry, text):
     entry = cElementTree.SubElement(game_text[file], "entry", label=entry)
     cElementTree.SubElement(entry, "text").text = text
 
-def save_param(path):
+def save_param(directory):
     for param in game_param:
-        game_param[param].save(fr"{path}/{file_to_path[param]}/{param.split("-")[-1]}.prc")
+        game_param[param].save(fr"{directory}/{file_to_path[param]}/{param.split("-")[-1]}.prc")
 
-def save_floor(path):
+def save_floor(directory):
     for item in os.listdir(r"Data/Floor"):
         if os.path.isfile(fr"Data/Floor/{item}"):
-            shutil.copyfile(fr"Data/Floor/{item}", fr"{path}/{item}")
+            shutil.copyfile(fr"Data/Floor/{item}", fr"{directory}/{item}")
         if os.path.isdir(fr"Data/Floor/{item}"):
-            shutil.copytree(fr"Data/Floor/{item}", fr"{path}/{item}", dirs_exist_ok=True)
+            shutil.copytree(fr"Data/Floor/{item}", fr"{directory}/{item}", dirs_exist_ok=True)
 
-def save_text(path):
+def save_text(directory):
     for text in game_text:
         tree = minidom.parseString(cElementTree.tostring(game_text[text])).toprettyxml(encoding="utf-16", indent="    ")
-        with open(fr"{path}/ui/message/{text}.xmsbt", "wb") as filewriter:
+        with open(fr"{directory}/ui/message/{text}.xmsbt", "wb") as filewriter:
             filewriter.write(tree)
 
-def save_texture(path):
+def save_texture(directory):
     #Copy spirit UIs to mod folder
     param_list = [("Texture", "replace")]
     if use_event_data:
@@ -1431,23 +1439,23 @@ def save_texture(path):
                 spirit_images.append(spirit_id)
         for image in spirit_images:
             for index in range(3):
-                shutil.copyfile(fr"Data/{input}/spirits_{index}_{image}.bntx", fr"{path}/ui/{output}/spirits/spirits_{index}/spirits_{index}_{image}.bntx")
+                shutil.copyfile(fr"Data/{input}/spirits_{index}_{image}.bntx", fr"{directory}/ui/{output}/spirits/spirits_{index}/spirits_{index}_{image}.bntx")
     #To make outlines:
     #Image dimensions x0.55
     #Content dimensions x0.9
     #Drop shadow grow radius 1
     #Gaussian blur 1.25
 
-def convert_param_to_patch(path):
+def convert_params_to_patches(directory):
     for param in game_param:
         vanilla_file = Path(fr"Data/Param/{param}.prc").resolve()
-        modded_file = Path(fr"{path}/{file_to_path[param]}/{param.split("-")[-1]}.prc").resolve()
+        modded_file = Path(fr"{directory}/{file_to_path[param]}/{param.split("-")[-1]}.prc").resolve()
         parcel_exe = Path(resource_path(fr"parcel/parcel{".exe" if IS_WINDOWS else ""}")).resolve()
         subprocess.check_call([parcel_exe, "diff", vanilla_file, modded_file, f"{modded_file}x"])
         os.remove(modded_file)
 
-def reset_spirit(path):
-    with open(path, "r+b") as file:
+def reset_spirit_inventory(file_path):
+    with open(file_path, "r+b") as file:
         #Spirits
         file.seek(0x43471C)
         for index in range(6000):
@@ -1505,30 +1513,30 @@ def reset_spirit(path):
         file.seek(0x4831CC)
         file.write((0).to_bytes(1, "little"))
 
-def start_spirit(path):
+def assign_starting_spirits(file_path):
     #Determine starting spirits
-    spirit_in_wol = get_spirits_in_wol()
-    start_spirits = []
+    starting_spirits = []
+    spirits_in_wol = get_spirits_in_wol()
     spirit_pool = [element for element in std_spirit_list]
     #One primary of each color
     for attr in ["atk", "def", "trw"]:
         chosen = random.choice(spirit_pool)
-        while get_current_rank(chosen) != hash("hope") or spirit_to_type[chosen] != hash("spirits_type_attack") or spirit_to_color[chosen] != hash(f"spirits_attr_{attr}") or chosen in spirit_in_wol:
+        while get_current_rank(chosen) != hash("hope") or spirit_to_type[chosen] != hash("spirits_type_attack") or spirit_to_color[chosen] != hash(f"spirits_attr_{attr}") or chosen in spirits_in_wol:
             chosen = random.choice(spirit_pool)
         spirit_pool.remove(chosen)
-        start_spirits.append(chosen)
+        starting_spirits.append(chosen)
     #Three supports
     for index in range(3):
         chosen = random.choice(spirit_pool)
-        while get_current_rank(chosen) != hash("hope") or spirit_to_type[chosen] != hash("spirits_type_support") or chosen in spirit_in_wol:
+        while get_current_rank(chosen) != hash("hope") or spirit_to_type[chosen] != hash("spirits_type_support") or chosen in spirits_in_wol:
             chosen = random.choice(spirit_pool)
         spirit_pool.remove(chosen)
-        start_spirits.append(chosen)
+        starting_spirits.append(chosen)
     #Open save
-    with open(path, "r+b") as file:
+    with open(file_path, "r+b") as file:
         #Put spirits in inventory
         file.seek(0x43471C)
-        for index, spirit in enumerate(start_spirits):
+        for index, spirit in enumerate(starting_spirits):
             file.write(index.to_bytes(4, "little"))
             file.write((0).to_bytes(6, "little"))
             file.write(spirit_to_index[spirit].to_bytes(2, "little"))
@@ -1536,7 +1544,7 @@ def start_spirit(path):
             file.write((0xFF0E).to_bytes(2, "little"))
             file.write((0).to_bytes(34, "little"))
         #Unlock them in collection
-        for spirit in start_spirits:
+        for spirit in starting_spirits:
             file.seek(0x426C5C + spirit_to_index[spirit]*0x1C + 0x1A)
             file.write((0x0D).to_bytes(1, "little"))
 

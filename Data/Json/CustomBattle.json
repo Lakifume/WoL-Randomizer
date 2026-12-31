@@ -94,7 +94,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "super_mushroom"
       }
     ]
   },
@@ -193,7 +193,7 @@
         "ability2": "fire_offense_up",
         "ability3": "fire_offense_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "fire_flower"
       }
     ]
   },
@@ -292,7 +292,7 @@
         "ability2": "fire_offense_up",
         "ability3": "fire_offense_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "gold_mario"
       }
     ]
   },
@@ -391,7 +391,7 @@
         "ability2": "air_offense_up",
         "ability3": "run_speed_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "cat_princess_peach"
       }
     ]
   },
@@ -490,7 +490,7 @@
         "ability2": "item_shooter",
         "ability3": "special_hi_offense_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "birdo"
       }
     ]
   },
@@ -589,7 +589,7 @@
         "ability2": "jump_up",
         "ability3": "jump_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "thwomp"
       }
     ]
   },
@@ -688,7 +688,7 @@
         "ability2": "auto_catch",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "nabbit"
       }
     ]
   },
@@ -787,7 +787,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "f_l_u_d_d"
       }
     ]
   },
@@ -886,7 +886,7 @@
         "ability2": "magic_offense_up",
         "ability3": "magic_offense_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "sprixie_princesses"
       }
     ]
   },
@@ -985,7 +985,7 @@
         "ability2": "run_speed_up",
         "ability3": "item_attracted",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "cutie_flower"
       },
       {
         "entry_type": "sub_type",
@@ -1023,7 +1023,7 @@
         "ability2": "run_speed_up",
         "ability3": "item_attracted",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "cutie_flower"
       }
     ]
   },
@@ -1122,7 +1122,7 @@
         "ability2": "run_speed_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "turbo_yoshi"
       },
       {
         "entry_type": "sub_type",
@@ -1160,7 +1160,7 @@
         "ability2": "run_speed_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "turbo_yoshi"
       }
     ]
   },
@@ -1259,7 +1259,7 @@
         "ability2": "run_speed_up",
         "ability3": "highspeed_final_charge",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "city_tripper"
       }
     ]
   },
@@ -1358,7 +1358,7 @@
         "ability2": "run_speed_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "master_cycle"
       }
     ]
   },
@@ -1457,7 +1457,7 @@
         "ability2": "easy_just_shield",
         "ability3": "none",
         "ability_personal": "personal_jump_down",
-        "use_spirit": true
+        "spirit_name": "paper_mario"
       },
       {
         "entry_type": "sub_type",
@@ -1495,7 +1495,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "personal_jump_down",
-        "use_spirit": false
+        "spirit_name": "none"
       },
       {
         "entry_type": "sub_type",
@@ -1533,7 +1533,7 @@
         "ability2": "heavy_weight",
         "ability3": "none",
         "ability_personal": "personal_jump_down",
-        "use_spirit": false
+        "spirit_name": "none"
       },
       {
         "entry_type": "sub_type",
@@ -1571,7 +1571,7 @@
         "ability2": "light_weight",
         "ability3": "none",
         "ability_personal": "personal_jump_down",
-        "use_spirit": false
+        "spirit_name": "none"
       }
     ]
   },
@@ -1670,7 +1670,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "shadow_queen"
       },
       {
         "entry_type": "sub_type",
@@ -1708,7 +1708,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "personal_weight_up_large",
-        "use_spirit": true
+        "spirit_name": "shadow_queen"
       }
     ]
   },
@@ -1807,7 +1807,7 @@
         "ability2": "high_speed_dash",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "papercraft_mario"
       },
       {
         "entry_type": "sub_type",
@@ -1845,7 +1845,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "papercraft_mario"
       }
     ]
   },
@@ -1944,7 +1944,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "professor_elvin_gadd"
       },
       {
         "entry_type": "sub_type",
@@ -1982,7 +1982,7 @@
         "ability2": "highspeed_final_charge",
         "ability3": "highspeed_final_charge",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "none"
       }
     ]
   },
@@ -2081,7 +2081,7 @@
         "ability2": "auto_catch",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "mini_mario"
       }
     ]
   },
@@ -2180,7 +2180,7 @@
         "ability2": "jump_plus",
         "ability3": "jump_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "baron_k_roolenstein"
       }
     ]
   },
@@ -2279,7 +2279,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "blast_o_matic_laser"
       }
     ]
   },
@@ -2378,7 +2378,7 @@
         "ability2": "special_lw_offense_up",
         "ability3": "special_lw_offense_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "dk_bongos"
       }
     ]
   },
@@ -2477,7 +2477,7 @@
         "ability2": "no_damage_speed_up",
         "ability3": "no_damage_speed_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "epona"
       }
     ]
   },
@@ -2576,7 +2576,7 @@
         "ability2": "water_resist",
         "ability3": "water_resist",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "ruto"
       }
     ]
   },
@@ -2675,7 +2675,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "majoras_mask"
       },
       {
         "entry_type": "sub_type",
@@ -2713,7 +2713,7 @@
         "ability2": "run_speed_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "majoras_mask"
       },
       {
         "entry_type": "sub_type",
@@ -2751,7 +2751,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "majoras_mask"
       }
     ]
   },
@@ -2850,7 +2850,7 @@
         "ability2": "super_armor",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "moon"
       }
     ]
   },
@@ -2949,7 +2949,7 @@
         "ability2": "hyper_smash",
         "ability3": "quick_smash",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "demise"
       }
     ]
   },
@@ -3048,7 +3048,7 @@
         "ability2": "wind_invalid",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "king_of_red_lions"
       }
     ]
   },
@@ -3147,7 +3147,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "fusion_suit"
       },
       {
         "entry_type": "sub_type",
@@ -3185,7 +3185,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": false
+        "spirit_name": "x_parasite"
       },
       {
         "entry_type": "sub_type",
@@ -3223,7 +3223,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": false
+        "spirit_name": "x_parasite"
       },
       {
         "entry_type": "sub_type",
@@ -3261,7 +3261,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": false
+        "spirit_name": "x_parasite"
       },
       {
         "entry_type": "sub_type",
@@ -3299,7 +3299,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": false
+        "spirit_name": "x_parasite"
       },
       {
         "entry_type": "sub_type",
@@ -3337,7 +3337,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": false
+        "spirit_name": "x_parasite"
       },
       {
         "entry_type": "sub_type",
@@ -3375,7 +3375,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": false
+        "spirit_name": "x_parasite"
       }
     ]
   },
@@ -3474,7 +3474,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "phazon_suit"
       }
     ]
   },
@@ -3573,7 +3573,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "dark_suit"
       }
     ]
   },
@@ -3672,7 +3672,7 @@
         "ability2": "air_defense_up",
         "ability3": "endure_air",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "samus_arans_gunship"
       }
     ]
   },
@@ -3771,7 +3771,7 @@
         "ability2": "energy_offense_up",
         "ability3": "energy_offense_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "mechs"
       }
     ]
   },
@@ -3870,7 +3870,7 @@
         "ability2": "jump_plus",
         "ability3": "jump_plus",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "stork"
       },
       {
         "entry_type": "friend_type",
@@ -3908,7 +3908,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "stork"
       },
       {
         "entry_type": "friend_type",
@@ -3946,7 +3946,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "stork"
       }
     ]
   },
@@ -4045,7 +4045,7 @@
         "ability2": "eat_various_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "super_happy_tree"
       },
       {
         "entry_type": "sub_type",
@@ -4083,7 +4083,7 @@
         "ability2": "eat_various_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "super_happy_tree"
       },
       {
         "entry_type": "sub_type",
@@ -4121,7 +4121,7 @@
         "ability2": "eat_various_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "super_happy_tree"
       },
       {
         "entry_type": "sub_type",
@@ -4159,7 +4159,7 @@
         "ability2": "eat_various_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "super_happy_tree"
       },
       {
         "entry_type": "sub_type",
@@ -4197,7 +4197,7 @@
         "ability2": "eat_various_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "super_happy_tree"
       }
     ]
   },
@@ -4296,7 +4296,7 @@
         "ability2": "item_pitcher",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "mega_eggdozer"
       },
       {
         "entry_type": "sub_type",
@@ -4334,7 +4334,7 @@
         "ability2": "item_pitcher",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "mega_eggdozer"
       }
     ]
   },
@@ -4433,7 +4433,7 @@
         "ability2": "bomb_resist",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "warp_star"
       }
     ]
   },
@@ -4532,7 +4532,7 @@
         "ability2": "item_hitter",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "ultra_sword"
       }
     ]
   },
@@ -4631,7 +4631,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "halberd"
       }
     ]
   },
@@ -4730,7 +4730,7 @@
         "ability2": "air_offense_up",
         "ability3": "light_jump",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "dyna_blade"
       }
     ]
   },
@@ -4829,7 +4829,7 @@
         "ability2": "item_pitcher",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "daroach"
       }
     ]
   },
@@ -4928,7 +4928,7 @@
         "ability2": "shield_shave_up",
         "ability3": "armor_knight",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "masked_dedede"
       }
     ]
   },
@@ -5027,7 +5027,7 @@
         "ability2": "pinch_various_up",
         "ability3": "pinch_highspeed_final_charge_plus",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "galacta_knight"
       }
     ]
   },
@@ -5126,7 +5126,7 @@
         "ability2": "slash_offense_up",
         "ability3": "endure_air",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "queen_sectonia"
       }
     ]
   },
@@ -5225,7 +5225,7 @@
         "ability2": "special_s_offense_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "wheelie"
       }
     ]
   },
@@ -5324,7 +5324,7 @@
         "ability2": "fire_resist",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "mr_shine_mr_bright"
       },
       {
         "entry_type": "sub_type",
@@ -5362,7 +5362,7 @@
         "ability2": "magic_resist",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "mr_shine_mr_bright"
       }
     ]
   },
@@ -5461,7 +5461,7 @@
         "ability2": "highspeed_final_charge",
         "ability3": "run_speed_up",
         "ability_personal": "personal_speed_up_small",
-        "use_spirit": true
+        "spirit_name": "arwing"
       }
     ]
   },
@@ -5560,7 +5560,7 @@
         "ability2": "shoot_offense_up",
         "ability3": "run_speed_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "great_fox"
       },
       {
         "entry_type": "sub_type",
@@ -5598,7 +5598,7 @@
         "ability2": "shoot_offense_up",
         "ability3": "run_speed_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "great_fox"
       },
       {
         "entry_type": "sub_type",
@@ -5636,7 +5636,7 @@
         "ability2": "shoot_offense_up",
         "ability3": "run_speed_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "great_fox"
       }
     ]
   },
@@ -5735,7 +5735,7 @@
         "ability2": "armor_knight",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "walker"
       }
     ]
   },
@@ -5817,9 +5817,9 @@
         "fix_corps_color": false,
         "scale": 1.0,
         "fly_rate": 1.1,
-        "attack": 1550,
-        "defense": 1150,
-        "cpu_lv": 37,
+        "attack": 1500,
+        "defense": 1000,
+        "cpu_lv": 35,
         "cpu_type": "cp_giant",
         "cpu_sub_type": "none",
         "cpu_item_pick_up": true,
@@ -5834,7 +5834,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "andross"
       }
     ]
   },
@@ -5933,7 +5933,7 @@
         "ability2": "sleep_invalid",
         "ability3": "slip_invalid",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "togepi"
       }
     ]
   },
@@ -6032,7 +6032,7 @@
         "ability2": "slash_offense_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "scizor"
       }
     ]
   },
@@ -6131,7 +6131,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "jirachi"
       },
       {
         "entry_type": "sub_type",
@@ -6169,7 +6169,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": false
+        "spirit_name": "none"
       },
       {
         "entry_type": "sub_type",
@@ -6207,7 +6207,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": false
+        "spirit_name": "none"
       },
       {
         "entry_type": "sub_type",
@@ -6245,7 +6245,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": false
+        "spirit_name": "none"
       }
     ]
   },
@@ -6344,7 +6344,7 @@
         "ability2": "thunder_offense_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "kyurem_black"
       }
     ]
   },
@@ -6443,7 +6443,7 @@
         "ability2": "fire_offense_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "kyurem_white"
       }
     ]
   },
@@ -6542,7 +6542,7 @@
         "ability2": "shield_shave_up",
         "ability3": "shield_shave_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "mr_saturn"
       }
     ]
   },
@@ -6641,7 +6641,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "ultimate_chimera"
       },
       {
         "entry_type": "sub_type",
@@ -6679,7 +6679,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "ultimate_chimera"
       }
     ]
   },
@@ -6778,7 +6778,7 @@
         "ability2": "slash_resist",
         "ability3": "bomb_resist",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "absolutely_safe_capsule"
       }
     ]
   },
@@ -6877,7 +6877,7 @@
         "ability2": "slash_offense_up",
         "ability3": "run_speed_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "samurai_goroh"
       }
     ]
   },
@@ -6976,7 +6976,7 @@
         "ability2": "eat_various_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "vegetables"
       }
     ]
   },
@@ -7075,7 +7075,7 @@
         "ability2": "weapon_offense_up",
         "ability3": "weapon_offense_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "ephraim"
       },
       {
         "entry_type": "sub_type",
@@ -7113,7 +7113,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "ephraim"
       }
     ]
   },
@@ -7212,7 +7212,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "micaiah"
       },
       {
         "entry_type": "sub_type",
@@ -7250,7 +7250,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "micaiah"
       }
     ]
   },
@@ -7349,7 +7349,7 @@
         "ability2": "jump_plus",
         "ability3": "weapon_offense_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "cordelia"
       },
       {
         "entry_type": "sub_type",
@@ -7387,7 +7387,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "cordelia"
       }
     ]
   },
@@ -7486,7 +7486,7 @@
         "ability2": "armor_knight",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "xander"
       }
     ]
   },
@@ -7585,7 +7585,7 @@
         "ability2": "hyper_smash",
         "ability3": "bomb_resist",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "helmet"
       }
     ]
   },
@@ -7684,7 +7684,7 @@
         "ability2": "meteor_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "parachute"
       }
     ]
   },
@@ -7783,7 +7783,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "octopus"
       }
     ]
   },
@@ -7882,7 +7882,7 @@
         "ability2": "eat_various_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "chef"
       }
     ]
   },
@@ -7981,7 +7981,7 @@
         "ability2": "highspeed_final_charge",
         "ability3": "shoot_offense_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "pit_first"
       }
     ]
   },
@@ -8080,7 +8080,7 @@
         "ability2": "energy_offense_up",
         "ability3": "run_speed_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "daybreak"
       }
     ]
   },
@@ -8179,7 +8179,7 @@
         "ability2": "thunder_offense_up",
         "ability3": "thunder_resist",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "phosphora"
       }
     ]
   },
@@ -8246,10 +8246,10 @@
         "entry_type": "main_type",
         "fighter_kind": "ui_chara_miifighter",
         "color": 0,
-        "mii_hat_id": "ui_mii_hat_h_goemon",
+        "mii_hat_id": "ui_mii_hat_springman_m",
         "mii_body_id": "ui_mii_body_deaconfighter_m",
         "mii_color": 0,
-        "mii_voice": "voice_none",
+        "mii_voice": "m_passionate_mid",
         "mii_sp_n": 0,
         "mii_sp_s": 2,
         "mii_sp_hi": 0,
@@ -8274,11 +8274,11 @@
         "invalid_drop": false,
         "enable_charge_final": true,
         "attr": "spirits_attr_def",
-        "ability1": "auto_catch",
+        "ability1": "controller_invalid",
         "ability2": "charge_final_jammer",
         "ability3": "item_attracted",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "jimmy_t"
       }
     ]
   },
@@ -8377,7 +8377,7 @@
         "ability2": "special_s_offense_up",
         "ability3": "run_speed_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "mona"
       },
       {
         "entry_type": "sub_type",
@@ -8415,7 +8415,7 @@
         "ability2": "start_dash",
         "ability3": "run_speed_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "mona"
       }
     ]
   },
@@ -8514,7 +8514,7 @@
         "ability2": "slash_offense_up",
         "ability3": "slash_offense_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "raiden"
       }
     ]
   },
@@ -8613,7 +8613,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "cardboard_box"
       }
     ]
   },
@@ -8678,16 +8678,16 @@
     "enemy": [
       {
         "entry_type": "main_type",
-        "fighter_kind": "ui_chara_miifighter",
-        "color": 0,
-        "mii_hat_id": "ui_mii_hat_h_knuckles",
-        "mii_body_id": "ui_mii_body_knuckles_m",
+        "fighter_kind": "ui_chara_gaogaen",
+        "color": 7,
+        "mii_hat_id": "ui_mii_hat_none",
+        "mii_body_id": "ui_mii_body_none",
         "mii_color": 0,
         "mii_voice": "voice_none",
-        "mii_sp_n": 1,
+        "mii_sp_n": 0,
         "mii_sp_s": 0,
-        "mii_sp_hi": 2,
-        "mii_sp_lw": 2,
+        "mii_sp_hi": 0,
+        "mii_sp_lw": 0,
         "init_damage": 0,
         "hp": 0,
         "stock": 1,
@@ -8712,7 +8712,7 @@
         "ability2": "run_speed_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "knuckles_the_echidna"
       }
     ]
   },
@@ -8811,7 +8811,7 @@
         "ability2": "run_speed_up",
         "ability3": "jump_plus",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "jet_the_hawk"
       }
     ]
   },
@@ -8910,7 +8910,7 @@
         "ability2": "heal_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "louie"
       }
     ]
   },
@@ -9009,7 +9009,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "plasm_wraith"
       }
     ]
   },
@@ -9108,7 +9108,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "stack_up"
       },
       {
         "entry_type": "sub_type",
@@ -9146,7 +9146,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "stack_up"
       }
     ]
   },
@@ -9245,7 +9245,7 @@
         "ability2": "hammer_extended",
         "ability3": "slip_invalid",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "resetti"
       }
     ]
   },
@@ -9344,7 +9344,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "peta"
       }
     ]
   },
@@ -9443,7 +9443,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "tortimer"
       }
     ]
   },
@@ -9508,15 +9508,15 @@
     "enemy": [
       {
         "entry_type": "main_type",
-        "fighter_kind": "ui_chara_miigunner",
-        "color": 0,
-        "mii_hat_id": "ui_mii_hat_h_bruce",
-        "mii_body_id": "ui_mii_body_bruce_m",
+        "fighter_kind": "ui_chara_rockman",
+        "color": 1,
+        "mii_hat_id": "ui_mii_hat_none",
+        "mii_body_id": "ui_mii_body_none",
         "mii_color": 0,
         "mii_voice": "voice_none",
-        "mii_sp_n": 1,
-        "mii_sp_s": 1,
-        "mii_sp_hi": 1,
+        "mii_sp_n": 0,
+        "mii_sp_s": 0,
+        "mii_sp_hi": 0,
         "mii_sp_lw": 0,
         "init_damage": 0,
         "hp": 160,
@@ -9542,7 +9542,7 @@
         "ability2": "item_shooter",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "proto_man"
       }
     ]
   },
@@ -9641,7 +9641,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "rush"
       },
       {
         "entry_type": "sub_type",
@@ -9679,7 +9679,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "personal_jump_up_large",
-        "use_spirit": false
+        "spirit_name": "none"
       }
     ]
   },
@@ -9778,7 +9778,7 @@
         "ability2": "easy_escape",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "yellow_devil"
       },
       {
         "entry_type": "sub_type",
@@ -9816,7 +9816,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "personal_speed_up_large",
-        "use_spirit": true
+        "spirit_name": "yellow_devil"
       }
     ]
   },
@@ -9915,7 +9915,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "drill_man"
       }
     ]
   },
@@ -10014,7 +10014,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "pet"
       }
     ]
   },
@@ -10113,7 +10113,7 @@
         "ability2": "punch_offense_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "tree"
       },
       {
         "entry_type": "sub_type",
@@ -10151,7 +10151,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "personal_jump_down",
-        "use_spirit": false
+        "spirit_name": "none"
       }
     ]
   },
@@ -10250,7 +10250,7 @@
         "ability2": "punch_offense_up",
         "ability3": "endure_smash_hold",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "warrior"
       }
     ]
   },
@@ -10349,7 +10349,7 @@
         "ability2": "special_n_offense_up",
         "ability3": "critical_hit",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "super_macho_man"
       }
     ]
   },
@@ -10448,7 +10448,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "mother_fairy"
       },
       {
         "entry_type": "sub_type",
@@ -10486,7 +10486,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": false
+        "spirit_name": "none"
       }
     ]
   },
@@ -10585,7 +10585,7 @@
         "ability2": "easy_escape",
         "ability3": "quick_smash",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "formula"
       }
     ]
   },
@@ -10684,7 +10684,7 @@
         "ability2": "eat_various_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "e_honda"
       }
     ]
   },
@@ -10696,9 +10696,9 @@
     "basic_init_hp": 120,
     "basic_stock": 1,
     "result_type": "normal_rule",
-    "ui_stage_id": "ui_stage_zelda_greatbay",
-    "stage_type": "final_stage",
-    "stage_additional_setting": 0,
+    "ui_stage_id": "ui_stage_demon_dojo",
+    "stage_type": "normal_stage",
+    "stage_additional_setting": 2,
     "stage_bgm": "ui_bgm_sf19a_sf2_dhalsim",
     "stage_gimmick": true,
     "stage_attr": "no_stage_attr",
@@ -10783,7 +10783,7 @@
         "ability2": "fire_offense_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "dhalsim"
       }
     ]
   },
@@ -10882,7 +10882,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "ibuki"
       }
     ]
   },
@@ -10947,8 +10947,8 @@
     "enemy": [
       {
         "entry_type": "main_type",
-        "fighter_kind": "ui_chara_ryu",
-        "color": 4,
+        "fighter_kind": "ui_chara_ken",
+        "color": 0,
         "mii_hat_id": "ui_mii_hat_none",
         "mii_body_id": "ui_mii_body_none",
         "mii_color": 0,
@@ -10981,7 +10981,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "yun_and_yang"
       },
       {
         "entry_type": "sub_type",
@@ -11019,7 +11019,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "yun_and_yang"
       }
     ]
   },
@@ -11118,7 +11118,7 @@
         "ability2": "special_lw_offense_up",
         "ability3": "body_offense_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "rodin"
       }
     ]
   },
@@ -11217,7 +11217,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "squid_form"
       }
     ]
   },
@@ -11297,7 +11297,7 @@
         "stock": 1,
         "corps": false,
         "fix_corps_color": false,
-        "scale": 1.2,
+        "scale": 1.15,
         "fly_rate": 1.1,
         "attack": 5250,
         "defense": 4900,
@@ -11316,7 +11316,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "judd"
       },
       {
         "entry_type": "sub_type",
@@ -11354,7 +11354,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": false
+        "spirit_name": "none"
       },
       {
         "entry_type": "sub_type",
@@ -11392,7 +11392,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "judd"
       }
     ]
   },
@@ -11491,7 +11491,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "spyke"
       }
     ]
   },
@@ -11590,7 +11590,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "miura"
       },
       {
         "entry_type": "sub_type",
@@ -11628,7 +11628,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "miura"
       },
       {
         "entry_type": "sub_type",
@@ -11666,7 +11666,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "miura"
       },
       {
         "entry_type": "sub_type",
@@ -11704,7 +11704,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "miura"
       }
     ]
   },
@@ -11803,7 +11803,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "personal_weight_up_large",
-        "use_spirit": true
+        "spirit_name": "dj_octavio"
       }
     ]
   },
@@ -11902,7 +11902,7 @@
         "ability2": "final_offense_up",
         "ability3": "heal_final",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "super_sea_snail"
       }
     ]
   },
@@ -12001,7 +12001,7 @@
         "ability2": "life_steal",
         "ability3": "life_steal",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "soma_cruz"
       },
       {
         "entry_type": "sub_type",
@@ -12039,7 +12039,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": false
+        "spirit_name": "julius_belmont"
       },
       {
         "entry_type": "sub_type",
@@ -12077,7 +12077,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": false
+        "spirit_name": "yoko_vernandes"
       },
       {
         "entry_type": "sub_type",
@@ -12115,7 +12115,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": false
+        "spirit_name": "alucard"
       }
     ]
   },
@@ -12181,12 +12181,12 @@
       {
         "entry_type": "main_type",
         "fighter_kind": "ui_chara_miifighter",
-        "color": 0,
+        "color": 5,
         "mii_hat_id": "ui_mii_hat_none",
-        "mii_body_id": "ui_mii_body_none",
-        "mii_color": 0,
-        "mii_voice": "voice_none",
-        "mii_sp_n": 0,
+        "mii_body_id": "ui_mii_body_normalfighter_m",
+        "mii_color": 5,
+        "mii_voice": "m_boy_mid",
+        "mii_sp_n": 1,
         "mii_sp_s": 0,
         "mii_sp_hi": 1,
         "mii_sp_lw": 1,
@@ -12214,7 +12214,7 @@
         "ability2": "light_weight",
         "ability3": "light_jump",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "light_plane"
       }
     ]
   },
@@ -12313,7 +12313,7 @@
         "ability2": "just_shield_bomber",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "master_core"
       },
       {
         "entry_type": "sub_type",
@@ -12351,7 +12351,7 @@
         "ability2": "bomb_resist",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "master_giant"
       },
       {
         "entry_type": "sub_type",
@@ -12389,7 +12389,7 @@
         "ability2": "jump_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "master_beast"
       },
       {
         "entry_type": "sub_type",
@@ -12427,7 +12427,7 @@
         "ability2": "light_weight",
         "ability3": "jump_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "master_edges"
       }
     ]
   },
@@ -12526,7 +12526,7 @@
         "ability2": "bringing_rocketbelt",
         "ability3": "bomb_resist",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "roturret"
       }
     ]
   },
@@ -12625,7 +12625,7 @@
         "ability2": "bomb_resist",
         "ability3": "bomb_resist",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "subspace_bomb"
       }
     ]
   },
@@ -12724,7 +12724,7 @@
         "ability2": "special_lw_offense_up",
         "ability3": "shoot_offense_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "sheriff"
       }
     ]
   },
@@ -12823,7 +12823,7 @@
         "ability2": "light_jump",
         "ability3": "run_speed_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "helirin"
       }
     ]
   },
@@ -12922,7 +12922,7 @@
         "ability2": "air_offense_up",
         "ability3": "air_offense_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "starfy"
       }
     ]
   },
@@ -13021,7 +13021,7 @@
         "ability2": "item_shooter",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "jill_drill_dozer"
       }
     ]
   },
@@ -13120,7 +13120,7 @@
         "ability2": "just_shield_reflect",
         "ability3": "critical_hit",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "wandering_samurai"
       }
     ]
   },
@@ -13219,7 +13219,7 @@
         "ability2": "first_hitter",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "barbara_the_bat"
       }
     ]
   },
@@ -13318,7 +13318,7 @@
         "ability2": "jump_plus",
         "ability3": "jump_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "hanenbow"
       }
     ]
   },
@@ -13417,7 +13417,7 @@
         "ability2": "run_speed_up",
         "ability3": "quick_escape",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "beetle"
       }
     ]
   },
@@ -13516,7 +13516,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "labrador_retriever"
       }
     ]
   },
@@ -13528,9 +13528,9 @@
     "basic_init_hp": 0,
     "basic_stock": 1,
     "result_type": "normal_rule",
-    "ui_stage_id": "ui_stage_zelda_pirates",
+    "ui_stage_id": "ui_stage_wufuisland",
     "stage_type": "normal_stage",
-    "stage_additional_setting": 0,
+    "stage_additional_setting": 6,
     "stage_bgm": "ui_bgm_r89_std_kibouwomuneni",
     "stage_gimmick": true,
     "stage_attr": "no_stage_attr",
@@ -13615,7 +13615,7 @@
         "ability2": "special_s_offense_up",
         "ability3": "item_shooter",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "nd_03_bule_shark"
       }
     ]
   },
@@ -13714,7 +13714,7 @@
         "ability2": "special_all_offense_up",
         "ability3": "slip_invalid",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "shovel_knight"
       }
     ]
   },
@@ -13813,7 +13813,7 @@
         "ability2": "shield_size_up",
         "ability3": "special_s_offense_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "shield_knight"
       }
     ]
   },
@@ -13912,7 +13912,7 @@
         "ability2": "item_shooter",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "goligan"
       }
     ]
   },
@@ -14011,20 +14011,20 @@
         "ability2": "fire_offense_up",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "wonder_red"
       },
       {
         "entry_type": "sub_type",
         "fighter_kind": "ui_chara_miifighter",
         "color": 0,
         "mii_hat_id": "ui_mii_hat_none",
-        "mii_body_id": "ui_mii_body_rocket_m",
+        "mii_body_id": "ui_mii_body_normalfighter_m",
         "mii_color": 0,
         "mii_voice": "voice_none",
-        "mii_sp_n": 0,
-        "mii_sp_s": 0,
-        "mii_sp_hi": 0,
-        "mii_sp_lw": 0,
+        "mii_sp_n": 2,
+        "mii_sp_s": 1,
+        "mii_sp_hi": 2,
+        "mii_sp_lw": 1,
         "init_damage": 0,
         "hp": 0,
         "stock": 100,
@@ -14049,7 +14049,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": false
+        "spirit_name": "none"
       }
     ]
   },
@@ -14115,7 +14115,7 @@
       {
         "entry_type": "main_type",
         "fighter_kind": "ui_chara_roy",
-        "color": 1,
+        "color": 5,
         "mii_hat_id": "ui_mii_hat_none",
         "mii_body_id": "ui_mii_body_none",
         "mii_color": 0,
@@ -14146,9 +14146,9 @@
         "attr": "spirits_attr_atk",
         "ability1": "bringing_screw",
         "ability2": "slash_offense_up",
-        "ability3": "first_hitter",
+        "ability3": "slash_offense_up",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "hikari"
       },
       {
         "entry_type": "sub_type",
@@ -14186,7 +14186,7 @@
         "ability2": "fire_offense_up",
         "ability3": "fire_offense_up",
         "ability_personal": "personal_jump_down",
-        "use_spirit": false
+        "spirit_name": "none"
       }
     ]
   },
@@ -14285,7 +14285,7 @@
         "ability2": "item_shooter",
         "ability3": "easy_escape",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "homura"
       }
     ]
   },
@@ -14384,7 +14384,7 @@
         "ability2": "none",
         "ability3": "none",
         "ability_personal": "none",
-        "use_spirit": true
+        "spirit_name": "minmin"
       }
     ]
   }

@@ -1,44 +1,715 @@
 {
-  "fawful": {
-    "stage_bgm": "ui_bgm_a48_malrpg3_choitotsuyoiyatsura"
-  },
-  "balder": {
-    "stage_bgm": "ui_bgm_by07_by_tomoyo"
-  },
-  "werewolf": {
-    "stage_bgm": "ui_bgm_ad26_hd_kirisakaretaseijaku"
-  },
-  "eirika": {
+  "toad": {
     "enemy": [
-      {},
-      {"fighter_kind": "ui_chara_master", "color": 6}
-    ]
-  },
-  "alucard": {
-    "enemy": [
-      {"fighter_kind": "ui_chara_edge", "color": 4}
-    ]
-  },
-  "yoko_vernandes": {
-    "enemy": [
-      {"color": 3}
+      {
+        "color": 9,
+        "mii_hat_id":
+        "ui_mii_hat_toad"
+      }
     ]
   },
   "odyssey": {
     "event1_type": "no_event",
     "enemy": [
-      {"fly_rate": 0.77}
+      {
+        "fly_rate": 0.77
+      }
+    ]
+  },
+  "fawful": {
+    "stage_bgm": "ui_bgm_a48_malrpg3_choitotsuyoiyatsura"
+  },
+  "dreambert": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_trail",
+        "color": 5
+      }
+    ]
+  },
+  "antasma": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_jack",
+        "color": 2
+      }
+    ]
+  },
+  "petey_piranha_strikers": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_packun",
+        "color": 0
+      }
+    ]
+  },
+  "chunky_kong": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_dolly",
+        "color": 1,
+        "scale": 1.25
+      }
     ]
   },
   "karate_kong": {
-    "event2_type": "no_event"
+    "event2_type": "no_event",
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_demon",
+        "color": 5
+      }
+    ]
+  },
+  "octorok": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_packun",
+        "color": 0
+      }
+    ]
+  },
+  "deku_link": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_packun",
+        "color": 1
+      }
+    ]
+  },
+  "ghirahim": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_master",
+        "color": 3
+      }
+    ]
+  },
+  "metroid": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_packun",
+        "color": 0
+      }
+    ]
+  },
+  "trace": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_jack",
+        "color": 4
+      }
+    ]
+  },
+  "diggernaut": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_tantan",
+        "color": 3
+      }
+    ]
   },
   "roger_the_potted_ghost": {
-    "event3_type": "no_event"
+    "event3_type": "no_event",
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_packun",
+        "color": 5
+      },
+      {},
+      {}
+    ]
+  },
+  "moley": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_buddy",
+        "color": 6
+      }
+    ]
+  },
+  "magolor": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_trail",
+        "color": 6
+      }
+    ]
+  },
+  "scarfy": {
+    "enemy": [
+      {},
+      {
+        "fighter_kind": "ui_chara_packun",
+        "color": 4
+      }
+    ]
+  },
+  "cubone": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_trail",
+        "color": 7
+      }
+    ]
+  },
+  "porygon": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_pickel",
+        "color": 7
+      }
+    ]
+  },
+  "dungeon_man": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_pickel",
+        "color": 6
+      }
+    ]
+  },
+  "white_bear": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_buddy",
+        "color": 4
+      }
+    ]
+  },
+  "karel": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_edge",
+        "color": 7
+      }
+    ]
+  },
+  "eirika": {
+    "enemy": [
+      {},
+      {
+        "fighter_kind": "ui_chara_master"
+      }
+    ]
+  },
+  "jakob": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_jack",
+        "color": 1
+      }
+    ]
+  },
+  "sakura": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_trail",
+        "color": 0
+      },
+      {}
+    ]
+  },
+  "kat_and_ana": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_light_first",
+        "color": 2
+      },
+      {
+        "fighter_kind": "ui_chara_flame_first",
+        "color": 2
+      }
+    ]
+  },
+  "ashley": {
+    "enemy": [
+      {
+        "color": 1
+      },
+      {}
+    ]
+  },
+  "burrowing_snagret": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_packun",
+        "color": 7
+      }
+    ]
+  },
+  "smoky_progg": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_packun",
+        "color": 1
+      }
+    ]
+  },
+  "riki": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_buddy",
+        "color": 3
+      },
+      {}
+    ]
+  },
+  "rex": {
+    "enemy": [
+      {},
+      {
+        "fighter_kind": "ui_chara_flame_first",
+        "color": 0
+      }
+    ]
+  },
+  "rex_2": {
+    "enemy": [
+      {},
+      {
+        "fighter_kind": "ui_chara_flame_first",
+        "color": 0
+      }
+    ]
+  },
+  "akuma": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_demon",
+        "color": 6
+      }
+    ]
+  },
+  "luka": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_dolly",
+        "color": 6
+      }
+    ]
+  },
+  "balder": {
+    "stage_bgm": "ui_bgm_by07_by_tomoyo"
+  },
+  "alraune": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_jack",
+        "color": 1
+      }
+    ]
+  },
+  "alucard": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_edge",
+        "color": 4
+      }
+    ]
+  },
+  "yoko_vernandes": {
+    "enemy": [
+      {
+        "color": 3
+      }
+    ]
   },
   "death": {
     "event2_type": "shield_weaken",
     "event2_label": "player",
     "event2_range_time": -1
+  },
+  "werewolf": {
+    "stage_bgm": "ui_bgm_ad26_hd_kirisakaretaseijaku"
+  },
+  "sandbag": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_pickel",
+        "color": 3
+      }
+    ]
+  },
+  "andy": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_trail",
+        "color": 5
+      },
+      {}
+    ]
+  },
+  "matthew": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_brave",
+        "color": 1
+      }
+    ]
+  },
+  "traveling_putty": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_pickel",
+        "color": 2
+      }
+    ]
+  },
+  "reporter_wrestler": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_demon",
+        "color": 2,
+        "scale": 1.15
+      }
+    ]
+  },
+  "sagi": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_brave",
+        "color": 2
+      },
+      {}
+    ]
+  },
+  "welt": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_brave",
+        "color": 5
+      }
+    ]
+  },
+  "frey_and_freya": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_flame_first",
+        "color": 3
+      },
+      {
+        "fighter_kind": "ui_chara_light_first",
+        "color": 3
+      }
+    ]
+  },
+  "allen": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_jack",
+        "color": 4
+      },
+      {},
+      {}
+    ]
+  },
+  "tempo": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_trail",
+        "color": 2
+      }
+    ]
+  },
+  "event_1054_1": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_brave",
+        "color": 6
+      },
+      {},
+      {},
+      {}
+    ]
+  },
+  "event_1902_4": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_buddy",
+        "color": 5
+      },
+      {}
+    ]
+  },
+  "event_1905_4": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_packun",
+        "color": 7
+      },
+      {
+        "fighter_kind": "ui_chara_packun",
+        "color": 2
+      }
+    ]
+  },
+  "geno_dlc": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_miigunner",
+        "color": 1,
+        "mii_color": 0,
+        "mii_hat_id": "ui_mii_hat_h_geno",
+        "mii_body_id": "ui_mii_body_geno_m",
+        "mii_voice": "voice_none",
+        "mii_sp_n": 2,
+        "mii_sp_s": 0,
+        "mii_sp_hi": 0,
+        "mii_sp_lw": 0
+      },
+      {},
+      {},
+      {},
+      {}
+    ]
+  },
+  "tails_dlc": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_miigunner",
+        "color": 4,
+        "mii_hat_id": "ui_mii_hat_h_tails",
+        "mii_body_id": "ui_mii_body_tails_m",
+        "mii_color": 0,
+        "mii_voice": "m_young_high",
+        "mii_sp_n": 1,
+        "mii_sp_s": 1,
+        "mii_sp_hi": 2,
+        "mii_sp_lw": 2
+      }
+    ]
+  },
+  "knuckles_the_echidna_dlc": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_miifighter",
+        "color": 5,
+        "mii_hat_id": "ui_mii_hat_h_knuckles",
+        "mii_body_id": "ui_mii_body_knuckles_m",
+        "mii_color": 0,
+        "mii_voice": "m_boy_low",
+        "mii_sp_n": 1,
+        "mii_sp_s": 0,
+        "mii_sp_hi": 2,
+        "mii_sp_lw": 2
+      }
+    ]
+  },
+  "proto_man_dlc": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_miigunner",
+        "color": 10,
+        "mii_color": 0,
+        "mii_hat_id": "ui_mii_hat_h_bruce",
+        "mii_body_id": "ui_mii_body_bruce_m",
+        "mii_voice": "voice_none",
+        "mii_sp_n": 1,
+        "mii_sp_s": 2,
+        "mii_sp_hi": 1,
+        "mii_sp_lw": 1
+      }
+    ]
+  },
+  "mega_man_x_dlc": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_miigunner",
+        "color": 7,
+        "mii_color": 0,
+        "mii_hat_id": "ui_mii_hat_h_x",
+        "mii_body_id": "ui_mii_body_x_m",
+        "mii_voice": "m_cool_mid",
+        "mii_sp_n": 0,
+        "mii_sp_s": 0,
+        "mii_sp_hi": 0,
+        "mii_sp_lw": 0
+      }
+    ]
+  },
+  "zero_mega_man_x_dlc": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_miiswordsman",
+        "color": 7,
+        "mii_color": 0,
+        "mii_hat_id": "ui_mii_hat_h_zero",
+        "mii_body_id": "ui_mii_body_zero_m",
+        "mii_voice": "m_cool_low",
+        "mii_sp_n": 2,
+        "mii_sp_s": 0,
+        "mii_sp_hi": 1,
+        "mii_sp_lw": 1
+      }
+    ]
+  },
+  "megaman_exe_dlc": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_miigunner",
+        "color": 9,
+        "mii_color": 0,
+        "mii_hat_id": "ui_mii_hat_h_exe",
+        "mii_body_id": "ui_mii_body_exe_m",
+        "mii_voice": "m_boy_mid",
+        "mii_sp_n": 0,
+        "mii_sp_s": 1,
+        "mii_sp_hi": 2,
+        "mii_sp_lw": 2
+      },
+      {
+        "fighter_kind": "ui_chara_miigunner",
+        "color": 9,
+        "mii_color": 0,
+        "mii_hat_id": "ui_mii_hat_h_exe",
+        "mii_body_id": "ui_mii_body_exe_m",
+        "mii_voice": "m_boy_mid",
+        "mii_sp_n": 0,
+        "mii_sp_s": 1,
+        "mii_sp_hi": 2,
+        "mii_sp_lw": 2
+      },
+      {
+        "fighter_kind": "ui_chara_miigunner",
+        "color": 9,
+        "mii_color": 0,
+        "mii_hat_id": "ui_mii_hat_h_exe",
+        "mii_body_id": "ui_mii_body_exe_m",
+        "mii_voice": "m_boy_mid",
+        "mii_sp_n": 0,
+        "mii_sp_s": 1,
+        "mii_sp_hi": 2,
+        "mii_sp_lw": 2
+      }
+    ]
+  },
+  "octoling_dlc": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_miigunner",
+        "color": 5,
+        "mii_color": 0,
+        "mii_hat_id": "ui_mii_hat_h_octopus",
+        "mii_body_id": "ui_mii_body_splatoon2_f",
+        "mii_voice": "f_girl_mid",
+        "mii_sp_n": 2,
+        "mii_sp_s": 0,
+        "mii_sp_hi": 0,
+        "mii_sp_lw": 1
+      }
+    ]
+  },
+  "judd_dlc": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_miifighter",
+        "color": 4,
+        "mii_color": 9,
+        "mii_hat_id": "ui_mii_hat_h_judge",
+        "mii_body_id": "ui_mii_body_catsuit_f",
+        "mii_voice": "m_boy_high",
+        "mii_sp_n": 1,
+        "mii_sp_s": 2,
+        "mii_sp_hi": 0,
+        "mii_sp_lw": 2,
+        "scale": 1.0
+      },
+      {},
+      {}
+    ]
+  },
+  "wonder_red_dlc": {
+    "enemy": [
+      {},
+      {
+        "mii_body_id": "ui_mii_body_rocket_m"
+      }
+    ]
+  },
+  "bomberman_dlc": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_miifighter",
+        "color": 0,
+        "mii_color": 10,
+        "mii_hat_id": "ui_mii_hat_h_bomberman",
+        "mii_body_id": "ui_mii_body_bomberman_m",
+        "mii_voice": "voice_none",
+        "mii_sp_n": 0,
+        "mii_sp_s": 1,
+        "mii_sp_hi": 2,
+        "mii_sp_lw": 0
+      }
+    ]
+  },
+  "akira_yuki_dlc": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_miifighter",
+        "color": 10,
+        "mii_color": 0,
+        "mii_hat_id": "ui_mii_hat_h_akira",
+        "mii_body_id": "ui_mii_body_akira_m",
+        "mii_voice": "m_warrior_mid",
+        "mii_sp_n": 1,
+        "mii_sp_s": 0,
+        "mii_sp_hi": 0,
+        "mii_sp_lw": 2
+      }
+    ]
+  },
+  "shantae_dlc": {
+    "ui_stage_id": "ui_stage_icarus_uprising",
+    "stage_additional_setting": 1,
+    "stage_bgm": "ui_bgm_rr35_shgh_burningtown",
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_miifighter",
+        "color": 2,
+        "mii_color": 0,
+        "mii_hat_id": "ui_mii_hat_h_shantae",
+        "mii_body_id": "ui_mii_body_shantae_f",
+        "mii_voice": "f_beauty_mid",
+        "mii_sp_n": 0,
+        "mii_sp_s": 2,
+        "mii_sp_hi": 1,
+        "mii_sp_lw": 1
+      }
+    ]
+  },
+  "dolly_iori_yagami_dlc": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_miifighter",
+        "color": 5,
+        "mii_color": 0,
+        "mii_hat_id": "ui_mii_hat_h_iori",
+        "mii_body_id": "ui_mii_body_iori_m",
+        "mii_voice": "m_young_mid",
+        "mii_sp_n": 2,
+        "mii_sp_s": 1,
+        "mii_sp_hi": 2,
+        "mii_sp_lw": 1
+      },
+      {}
+    ]
+  },
+  "dolly_nakoruru_dlc": {
+    "enemy": [
+      {
+        "fighter_kind": "ui_chara_miiswordsman",
+        "color": 8,
+        "mii_color": 0,
+        "mii_hat_id": "ui_mii_hat_h_nakoruru",
+        "mii_body_id": "ui_mii_body_nakoruru_f",
+        "mii_voice": "f_active_mid",
+        "mii_sp_n": 0,
+        "mii_sp_s": 1,
+        "mii_sp_hi": 0,
+        "mii_sp_lw": 0
+      },
+      {}
+    ]
   }
 }

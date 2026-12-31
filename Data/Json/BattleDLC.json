@@ -1,0 +1,77 @@
+{
+  "geno": {
+    "replace_battle_id": "geno_dlc",
+    "purchase_check_type": "type_mii_hat",
+    "check_id": "geno"
+  },
+  "tails": {
+    "replace_battle_id": "tails_dlc",
+    "purchase_check_type": "type_mii_hat",
+    "check_id": "tails"
+  },
+  "knuckles_the_echidna": {
+    "replace_battle_id": "knuckles_the_echidna_dlc",
+    "purchase_check_type": "type_mii_hat",
+    "check_id": "knuckles"
+  },
+  "proto_man": {
+    "replace_battle_id": "proto_man_dlc",
+    "purchase_check_type": "type_mii_hat",
+    "check_id": "bruce"
+  },
+  "mega_man_x": {
+    "replace_battle_id": "mega_man_x_dlc",
+    "purchase_check_type": "type_mii_hat",
+    "check_id": "x"
+  },
+  "zero_mega_man_x": {
+    "replace_battle_id": "zero_mega_man_x_dlc",
+    "purchase_check_type": "type_mii_hat",
+    "check_id": "zero"
+  },
+  "megaman_exe": {
+    "replace_battle_id": "megaman_exe_dlc",
+    "purchase_check_type": "type_mii_hat",
+    "check_id": "exe"
+  },
+  "octoling": {
+    "replace_battle_id": "octoling_dlc",
+    "purchase_check_type": "type_mii_hat",
+    "check_id": "octopus"
+  },
+  "judd": {
+    "replace_battle_id": "judd_dlc",
+    "purchase_check_type": "type_mii_hat",
+    "check_id": "judge"
+  },
+  "wonder_red": {
+    "replace_battle_id": "wonder_red_dlc",
+    "purchase_check_type": "type_mii_body",
+    "check_id": "rocket"
+  },
+  "bomberman": {
+    "replace_battle_id": "bomberman_dlc",
+    "purchase_check_type": "type_mii_hat",
+    "check_id": "bomberman"
+  },
+  "akira_yuki": {
+    "replace_battle_id": "akira_yuki_dlc",
+    "purchase_check_type": "type_mii_hat",
+    "check_id": "akira"
+  },
+  "shantae": {
+    "replace_battle_id": "shantae_dlc",
+    "purchase_check_type": "type_mii_hat",
+    "check_id": "shantae"
+  },
+  "dolly_iori_yagami": {
+    "replace_battle_id": "dolly_iori_yagami_dlc",
+    "purchase_check_type": "type_mii_hat",
+    "check_id": "iori"
+  },
+  "dolly_nakoruru": {
+    "replace_battle_id": "dolly_nakoruru_dlc",
+    "purchase_check_type": "type_mii_hat",
+    "check_id": "nakoruru"
+  }
+}

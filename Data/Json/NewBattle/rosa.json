@@ -93,7 +93,7 @@
       "ability2": "body_offense_up",
       "ability3": "highspeed_final_charge",
       "ability_personal": "none",
-      "use_spirit": true
+      "spirit_name": "rosa"
     }
   ]
 }

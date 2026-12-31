@@ -94,7 +94,7 @@ class Generate(QThread):
         if config.getboolean("Extra", "bRebalanceFSM"):
             manager.rebalance_fs_meter()
         if config.getboolean("Extra", "bNoAutoDLC"):
-            manager.no_dlc_unlock()
+            manager.disable_dlc_unlock()
         if config.getboolean("Extra", "bShortTrueEnd"):
             manager.shorten_final_boss()
         if config.getboolean("Extra", "bNerfSnacks"):
@@ -166,7 +166,7 @@ class Generate(QThread):
         #Randomize
         
         random.seed(self.seed)
-        manager.randomize_spirit(
+        manager.randomize_spirits(
             config.getboolean("Randomize", "bFighterSpirit"),
             config.getboolean("Randomize", "bSpiritSpirit"),
             config.getboolean("Randomize", "bMasterSpirit"),
@@ -189,7 +189,7 @@ class Generate(QThread):
             random.seed(self.seed)
             manager.randomize_skill()
         
-        manager.rebalance_spirit(config.getboolean("Randomize", "bBossEntity"))
+        manager.update_spirit_balance(config.getboolean("Randomize", "bBossEntity"))
         
         if config.getint("Length", "iValue") < 5:
             random.seed(self.seed)
@@ -200,7 +200,7 @@ class Generate(QThread):
         
         if config.getboolean("Randomize", "bSpiritSpirit") or config.getint("Length", "iValue") < 5:
             random.seed(self.seed)
-            manager.patch_requirement(config.getboolean("Randomize", "bSpiritSpirit"))
+            manager.patch_requirement()
         
         if config.getboolean("Randomize", "bSpiritSpirit"):
             random.seed(self.seed)
@@ -224,7 +224,7 @@ class Generate(QThread):
         manager.save_text(mod_dir)
         manager.save_texture(mod_dir)
         if config.getboolean("Output", "bPatch"):
-            manager.convert_param_to_patch(mod_dir)
+            manager.convert_params_to_patches(mod_dir)
         
         #Save files
         
@@ -251,14 +251,15 @@ class Generate(QThread):
                 if not os.path.isdir("Backup"):
                     os.makedirs("Backup")
                 save_name, save_ext = os.path.splitext(SYSTEM_SAVE)
-                shutil.copyfile(save_file_list[0], fr"Backup/{save_name} {datetime.datetime.now()}{save_ext}")
+                date_string = str(datetime.datetime.now()).split(".")[0].replace(":", "-")
+                shutil.copyfile(save_file_list[0], fr"Backup/{save_name} {date_string}{save_ext}")
             
             #Modify save file
             for save_file in save_file_list:
-                manager.reset_spirit(save_file)
+                manager.reset_spirit_inventory(save_file)
                 if config.getboolean("Extra", "bStartSpirit"):
                     random.seed(self.seed)
-                    manager.start_spirit(save_file)
+                    manager.assign_starting_spirits(save_file)
         
         self.signaller.progress.emit(1)
         self.signaller.finished.emit()

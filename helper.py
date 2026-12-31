@@ -52,13 +52,19 @@ def get_param_entry_from_name(param_list, struct_key, in_name):
     #Return the first list entry where the name matches the value of the key
     return next(entry for index, entry in enumerate(param_list) if entry[struct_key].value == hash(in_name))
 
-def struct_contains(in_struct, in_key):
-    #There is no built in way to check if a param struct contains a key
+def get_struct_value(in_struct, in_key):
     try:
-        in_struct[in_key]
-        return True
+        return in_struct[in_key].value
+    except TypeError:
+        return in_struct[in_key]
     except IndexError:
-        return False
+        return None
+
+def set_struct_value(in_struct, in_key, value):
+    try:
+        in_struct[in_key].value = value
+    except IndexError:
+        pass
 
 def merge_structs(source_struct, target_struct):
     #Assign matching field values of the target to the source

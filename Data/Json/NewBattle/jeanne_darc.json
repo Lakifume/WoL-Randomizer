@@ -93,7 +93,7 @@
       "ability2": "slow_super_armor",
       "ability3": "fire_resist",
       "ability_personal": "personal_sword_offense_up",
-      "use_spirit": true
+      "spirit_name": "jeanne_darc"
     }
   ]
 }

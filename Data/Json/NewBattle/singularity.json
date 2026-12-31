@@ -93,7 +93,7 @@
       "ability2": "super_armor",
       "ability3": "none",
       "ability_personal": "personal_jump_down",
-      "use_spirit": true
+      "spirit_name": "singularity"
     },
     {
       "entry_type": "friend_type",
@@ -131,7 +131,7 @@
       "ability2": "none",
       "ability3": "none",
       "ability_personal": "none",
-      "use_spirit": false
+      "spirit_name": "none"
     },
     {
       "entry_type": "friend_type",
@@ -169,7 +169,7 @@
       "ability2": "none",
       "ability3": "none",
       "ability_personal": "none",
-      "use_spirit": false
+      "spirit_name": "none"
     }
   ]
 }

@@ -13,7 +13,7 @@
   "slot_num": 0,
   "ability_id": "damage_floor_invalid",
   "attr": "spirits_attr_atk",
-  "exp_lv_max": 10025,
+  "exp_lv_max": 6025,
   "base_attack": 80,
   "max_attack": 80,
   "base_defense": 20,

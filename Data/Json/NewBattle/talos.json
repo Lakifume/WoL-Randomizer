@@ -93,7 +93,7 @@
       "ability2": "bomb_resist",
       "ability3": "bomb_resist",
       "ability_personal": "none",
-      "use_spirit": true
+      "spirit_name": "talos"
     },
     {
       "entry_type": "sub_type",
@@ -131,7 +131,7 @@
       "ability2": "bomb_resist",
       "ability3": "bomb_resist",
       "ability_personal": "none",
-      "use_spirit": false
+      "spirit_name": "none"
     }
   ]
 }

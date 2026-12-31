@@ -9,7 +9,7 @@
   "ui_stage_id": "ui_stage_metroid_orpheon",
   "stage_type": "normal_stage",
   "stage_additional_setting": 0,
-  "stage_bgm": "ui_bgm_am15_am_nameredacted",
+  "stage_bgm": "ui_bgm_ad37_ac_blacknight_lasstboss2",
   "stage_gimmick": true,
   "stage_attr": "no_stage_attr",
   "floor_place_id": "none",
@@ -93,7 +93,7 @@
       "ability2": "extend_return_invincible",
       "ability3": "extend_return_invincible",
       "ability_personal": "none",
-      "use_spirit": true
+      "spirit_name": "zealot"
     },
     {
       "entry_type": "sub_type",
@@ -131,7 +131,7 @@
       "ability2": "none",
       "ability3": "none",
       "ability_personal": "none",
-      "use_spirit": false
+      "spirit_name": "none"
     },
     {
       "entry_type": "sub_type",
@@ -169,7 +169,7 @@
       "ability2": "none",
       "ability3": "none",
       "ability_personal": "none",
-      "use_spirit": false
+      "spirit_name": "none"
     },
     {
       "entry_type": "sub_type",
@@ -207,7 +207,7 @@
       "ability2": "none",
       "ability3": "none",
       "ability_personal": "none",
-      "use_spirit": false
+      "spirit_name": "none"
     }
   ]
 }
